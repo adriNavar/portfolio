@@ -1,41 +1,54 @@
 ---
 import "@fontsource-variable/onest/index.css";
 import Header from "../components/Header.astro";
-import "../styles/global.css"; //
+import "../styles/global.css";
 
+const { title = "Adrián Eduardo Navarro | Software Engineer & Data Analyst" } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="es">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Adrian Dev</title>
+		<title>{title}</title>
+		<script is:inline>
+			// Por defecto siempre en modo blanco (claro), salvo que el usuario haya elegido 'dark'
+			const savedTheme = localStorage.getItem('theme');
+			if (savedTheme === 'dark') {
+				document.documentElement.classList.add('dark');
+			} else {
+				document.documentElement.classList.remove('dark');
+			}
+		</script>
 	</head>
-	<body>
-		<div class="fixed inset-0 z-[-2] h-full w-full bg-[#050505] bg-[radial-gradient(#ffffff33_1px,#00091d_1px)] bg-[size:20px_20px]"></div>
-		<slot />
+	<body class="bg-[#f0f2f5] dark:bg-[#09090b] text-zinc-950 dark:text-zinc-100 min-h-screen relative overflow-x-hidden flex flex-col antialiased font-normal">
+		<!-- MALLA DE FONDO CLARA/OSCURA CON PUNTOS SUTILES -->
+		<div id="bg-dots-grid" class="fixed inset-0 z-[-2] h-full w-full pointer-events-none"></div>
 		
+		<!-- GLOWS AMBIENTALES LIGEROS -->
+		<div class="fixed top-0 left-1/2 -translate-x-1/2 -z-10 w-[900px] h-[380px] bg-gradient-to-b from-emerald-500/10 dark:from-emerald-500/25 via-emerald-600/5 to-transparent blur-3xl pointer-events-none rounded-full"></div>
+		<div class="fixed top-1/2 -right-40 -z-10 w-[500px] h-[400px] bg-gradient-to-l from-amber-500/10 dark:from-emerald-500/15 via-emerald-500/5 to-transparent blur-3xl pointer-events-none rounded-full"></div>
+		<div class="fixed bottom-20 -left-40 -z-10 w-[500px] h-[400px] bg-gradient-to-r from-emerald-500/10 dark:from-emerald-600/20 via-amber-500/5 to-transparent blur-3xl pointer-events-none rounded-full"></div>
+
+		<slot />
 	</body>
 </html>
 
 <style is:global>
     :root {
-        color-scheme: light dark;
+        color-scheme: light;
     }
     html {
-        font-family: "Onest Variable", system-ui, sans-serif;
+        font-family: "Onest Variable", system-ui, -apple-system, sans-serif;
         scroll-behavior: smooth;
-        
-  scroll-padding-top: 100px;
+        scroll-padding-top: 90px;
     }
     body {
-        background: #050505;
-        display: flex;
-        flex-direction: column;
-        min-height: 100vh;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
     }
     @media (prefers-reduced-motion: reduce) {
         html {

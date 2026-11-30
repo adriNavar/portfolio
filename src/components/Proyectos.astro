@@ -10,291 +10,813 @@ import DjangoIcon from "./icons/Django.astro";
 import PythonIcon from "./icons/Python.astro";
 import SqliteIcon from "./icons/Sqlite.astro";
 import AstroIcon from "./icons/Astro.astro";
+import NetIcon from "./icons/Net.astro";
+import SqlIcon from "./icons/Sql.astro";
+import PowerbiIcon from "./icons/Powerbi.astro";
+import GrafanaIcon from "./icons/Grafana.astro";
+import AzureIcon from "./icons/Azure.astro";
+import NeonIcon from "./icons/Neon.astro";
+import InstagramIcon from "./icons/Instagram.astro";
+import WhatsAppIcon from "./icons/WhatsApp.astro";
+import JavaS from "./icons/JavaS.astro";
+import CodeIcon from "./icons/Code.astro";
+
 
 const TAGS = {
-  DJANGO: { name: "Django", class: "border-[#092e20]/40 bg-[#092e20]/10 text-[#004d20]", icon: DjangoIcon },
-  PYTHON: { name: "Python", class: "border-[#3776ab]/40 bg-[#3776ab]/10 text-[#4584b6]", icon: PythonIcon },
-  SQLITE: { name: "SQLite", class: "border-[#003b57]/40 bg-[#003b57]/10 text-[#00a3e0]", icon: SqliteIcon },
-  ANGULAR: { name: "Angular", class: "border-[#dd0031]/40 bg-[#dd0031]/10 text-[#ff4d4d]", icon: AngularIcon },
-  FIREBASE: { name: "Firebase", class: "border-[#ffca28]/40 bg-[#ffca28]/10 text-[#ffca28]", icon: FirebaseIcon },
-  REACT: { name: "ReactJS", class: "border-[#00d8ff]/40 bg-[#00d8ff]/10 text-[#7defff]", icon: ReactIcon },
-  MONGO: { name: "MongoDB", class: "border-[#47a248]/40 bg-[#47a248]/10 text-[#75d176]", icon: MongoIcon },
-  MP: { name: "Mercado Pago", class: "border-[#009ee3]/40 bg-[#009ee3]/10 text-[#54c3f7]", icon: MercadoPagoIcon },
-  NODE: { name: "NodeJS", class: "border-[#339933]/40 bg-[#339933]/10 text-[#66cc66]", icon: NodeIcon },
-  ASTRO: { name: "Astro", class: "border-white/20 bg-white/5 text-white", icon: AstroIcon }
-}
+  JS: { name: "JavaScript", class: "border-amber-200 bg-amber-50 text-amber-900", icon: JavaS },
+  TAILWIND: { name: "Tailwind CSS", class: "border-teal-200 bg-teal-50 text-teal-900", icon: CodeIcon },
+  PWA: { name: "PWA (Offline)", class: "border-purple-200 bg-purple-50 text-purple-900", icon: CodeIcon },
+
+  DJANGO: { name: "Django", class: "border-emerald-200 bg-emerald-50 text-emerald-800", icon: DjangoIcon },
+  PYTHON: { name: "Python", class: "border-amber-200 bg-amber-50 text-amber-800", icon: PythonIcon },
+  SQLITE: { name: "SQLite", class: "border-emerald-200 bg-emerald-50 text-emerald-800", icon: SqliteIcon },
+  ANGULAR: { name: "Angular", class: "border-red-200 bg-red-50 text-red-800", icon: AngularIcon },
+  FIREBASE: { name: "Firebase", class: "border-amber-200 bg-amber-50 text-amber-800", icon: FirebaseIcon },
+  REACT: { name: "ReactJS", class: "border-teal-200 bg-teal-50 text-teal-800", icon: ReactIcon },
+  MONGO: { name: "MongoDB", class: "border-green-200 bg-green-50 text-green-800", icon: MongoIcon },
+  MP: { name: "Mercado Pago", class: "border-teal-200 bg-teal-50 text-teal-800", icon: MercadoPagoIcon },
+  NODE: { name: "NodeJS", class: "border-emerald-200 bg-emerald-50 text-emerald-800", icon: NodeIcon },
+  ASTRO: { name: "Astro", class: "border-purple-200 bg-purple-50 text-purple-800", icon: AstroIcon },
+  NET: { name: ".NET / C#", class: "border-purple-200 bg-purple-50 text-purple-800", icon: NetIcon },
+  POSTGRES: { name: "PostgreSQL", class: "border-emerald-200 bg-emerald-50 text-emerald-800", icon: SqlIcon },
+  POWERBI: { name: "Power BI", class: "border-amber-200 bg-amber-50 text-amber-800", icon: PowerbiIcon },
+  GRAFANA: { name: "Grafana", class: "border-orange-200 bg-orange-50 text-orange-800", icon: GrafanaIcon },
+  AZURE: { name: "Azure", class: "border-zinc-300 bg-zinc-100 text-zinc-800", icon: AzureIcon },
+  NEON: { name: "Neon Tech", class: "border-emerald-200 bg-emerald-50 text-emerald-800", icon: NeonIcon }
+};
+
+const CLIENTES_VERIFICADOS = [
+  { nombre: "El Promesero (Alfajores)", ig: "https://www.instagram.com/el_promesero/", proyId: "promesero-pos" },
+  { nombre: "Jota & Cía", ig: "https://www.instagram.com/jotaycia/", web: "https://jotaycia.com.ar/", proyId: "jota-cia" },
+  { nombre: "Dra. Milagros", ig: "https://www.instagram.com/milagrosnav.abogada/", wpp: "https://wa.me/543794921315", proyId: "mili-abogada" },
+  { nombre: "Wali Rock", ig: "https://www.instagram.com/adrian.ameri/", proyId: "wali-rock" },
+  { nombre: "DS Ropería", ig: "https://www.instagram.com/dystupasion/", proyId: "dsroperia" },
+  { nombre: "Ropería (Boutique)", proyId: "roperia-boutique" },
+  { nombre: "Energía+ Limpieza", wpp: "https://wa.me/5493624029977?text=Hola%20Energ%C3%ADa%2B,%20quisiera%20hacer%20un%20pedido", proyId: "limpieza-willi" },
+  { nombre: "Taller RUIDI", proyId: "turnero-ruidi" },
+  { nombre: "Ferretería San Luis", proyId: "ferreteria" },
+  { nombre: "Avícola y Minimarket", proyId: "polleria-javier" }
+];
 
 const PROYECTOS = [
   {
+    id: "promesero-pos",
+    titulo: "El Promesero: Fábrica de Alfajores, Producción & POS",
+    dominio: "pos.elpromesero.com",
+    estado: "produccion",
+    destacado: true,
+    descripcion: "Sistema integral de gestión comercial, producción y Punto de Venta (POS) en tiempo real para fábrica de alfajores artesanales y pastelería. Diseñado bajo arquitectura PWA para operar en mostrador táctil, resolver arqueos de caja Z por turno, gestionar billeteras de cobro entre socios y controlar recetas de elaboración con descuento atómico de materias primas.",
+    problema: "Cobro manual y lento en mostrador con libreta, diferencias inexplicadas en cierres de turno y falta de sincronización de stock entre fábrica, mostrador y ferias.",
+    resultado: "Reducción del 60% en tiempos de atención, 100% de trazabilidad en arqueos de caja Z por turno y stock unificado en tiempo real con mermas controladas.",
+    caracteristicas: [
+      "<strong>Arqueos de Caja Z por Turno:</strong> Cuadre automatizado de gaveta física vs. dinero digital (QR/Transferencias), calculando fondo inicial, faltantes/sobrantes y rendición formal.",
+      "<strong>Módulo de Billeteras para Socios:</strong> Asignación de cobros digitales en tiempo real, transferencias inter-socios con flujo de solicitud/aceptación y exportación de extractos a PDF.",
+      "<strong>Control de Producción & Recetas:</strong> Registro de lotes de cocina con cálculo de mermas y descuento automático de ingredientes en Cloud Firestore.",
+      "<strong>Módulo de Ferias & Stands:</strong> POS móvil con recargo porcentual configurable, liquidación propia y devolución automática de sobrantes al stock de fábrica.",
+      "<strong>Cuentas Corrientes Mayoristas:</strong> Seguimiento de saldos deudores, imputación de cobros parciales y balance histórico por cliente."
+    ],
+    stackDetalle: {
+      frontend: "JavaScript (ES6+), HTML5, Tailwind CSS",
+      backend: "Google Firebase (Cloud Firestore en tiempo real, Batches y Transacciones atómicas)",
+      infra: "Firebase Hosting, PWA (Progressive Web App con Service Worker para instalación local y soporte offline)",
+      herramientas: "SweetAlert2 (Modales dinámicos), jsPDF (Emisión de extractos y comprobantes PDF), Git"
+    },
+    negocio: {
+      nombre: "Alfajores El Promesero",
+      instagram: "https://www.instagram.com/el_promesero/"
+    },
+    tags: [TAGS.JS, TAGS.TAILWIND, TAGS.FIREBASE, TAGS.PWA],
+    imagenes: [
+      "/img/promesero-pos-mostrador.jpg",
+      "/img/promesero-reportes-finanzas.jpg",
+      "/img/promesero-ventas-mayoristas.jpg",
+      "/img/promesero-stock-catalogo.jpg",
+      "/img/promesero-trazabilidad-lotes.jpg",
+      "/img/promesero-elaboracion-cocina.jpg",
+      "/img/promesero-notificaciones-pedidos.png",
+      "/img/promesero-stands-ferias.png",
+      "/img/promesero-retiros-stand.jpg",
+      "/img/promesero-abm-web.png"
+    ],
+    link: "#",
+    fecha: "2024 - 2026"
+  },
+  {
+    id: "promesero-rrhh",
+    titulo: "El Promesero: RRHH, Biometría Facial & Vacaciones (LCT)",
+    dominio: "rrhh.elpromesero.com",
+    estado: "produccion",
+    descripcion: "Sistema integral de Recursos Humanos, asistencia y biometría para fábrica de alfajores. Incorpora Kiosco de marcaje facial (Face ID) o PIN, portal de autogestión para trabajadores (solicitud de vacaciones y certificados médicos), liquidación de sueldos y cómputo legal automatizado de vacaciones según Art. 150 Ley N° 20.744 de Contrato de Trabajo. (Los nombres, legajos y datos de personal mostrados son ficticios con fines demostrativos).",
+    problema: "Planillas manuales de asistencia en papel vulnerables a desvíos, demoras en el cálculo de horas extras y cómputo manual de días de vacaciones según antigüedad.",
+    resultado: "Marcaje biométrico instantáneo sin contacto, balance automático de vacaciones por ley y portal del empleado con autoservicio 100% digital.",
+    caracteristicas: [
+      "<strong>Kiosco de Marcaje Facial (Face ID):</strong> Fichaje biométrico de entrada y salida sin contacto mediante cámara, con modo asistido por selector rápido o PIN y tolerancia de horario.",
+      "<strong>Cálculo Legal de Vacaciones (LCT Art. 150):</strong> Cómputo 100% automatizado de días según antigüedad al 31 de diciembre (14, 21, 28 o 35 días) y control de saldos gozados/restantes.",
+      "<strong>Portal de Autogestión del Trabajador:</strong> Consulta de fichadas recientes (puntualidad y horas extras), solicitud de días de descanso y carga de certificados médicos.",
+      "<strong>Panel Administrativo & Auditoría:</strong> Flujo de aprobación o rechazo de licencias en un clic y trazabilidad completa de asistencia para liquidación de sueldos."
+    ],
+    stackDetalle: {
+      frontend: "JavaScript / React, HTML5, Tailwind CSS, WebRTC (Face ID)",
+      backend: "Google Firebase (Cloud Firestore & Storage para certificados), Node.js",
+      infra: "PWA Kiosco táctil con soporte offline",
+      herramientas: "Cómputo LCT Ley N° 20.744, Git"
+    },
+    negocio: {
+      nombre: "Alfajores El Promesero",
+      instagram: "https://www.instagram.com/el_promesero/"
+    },
+    tags: [TAGS.JS, TAGS.FIREBASE, TAGS.NODE],
+    imagenes: [
+      "/img/promesero-rrhh-kiosco-faceid.jpg",
+      "/img/promesero-rrhh-vacaciones-lct.jpg",
+      "/img/promesero-rrhh-portal-empleado.jpg"
+    ],
+    link: "#",
+    fecha: "2026"
+  },
+  {
     id: "jota-cia",
-    titulo: "Desarrollo Web - Jota & Cía - Contabilidad Virtual",
-    categoria: "desarrollo",
-    descripcion: "Desarrollo a medida de una landing page corporativa para la firma contable Jota&Cía. El sistema centraliza la oferta de servicios de asesoría virtual mediante una arquitectura escalable en Next.js y Vercel. Incluye una integración nativa con Mercado Pago para el cobro automatizado de membresías y honorarios, junto con una infraestructura de correo profesional validada (SPF/DKIM) a través de Brevo para garantizar la entregabilidad de notificaciones y alertas legales a los clientes.",
+    titulo: "Jota & Cía: Asesoría Contable Virtual & Membresías",
+    dominio: "jotaycia.com.ar",
+    estado: "produccion",
+    descripcion: "Landing page corporativa para la firma contable Jota & Cía desarrollada a medida en Next.js y Vercel. Centraliza la oferta de asesoría contable virtual con cobro automatizado de membresías y honorarios vía Mercado Pago, y correos transaccionales validados (SPF/DKIM) con Brevo para alertas legales.",
+    problema: "Cobro manual y disperso de honorarios contables mensuales y falta de un canal formal para centralizar asesorías y alertas legales.",
+    resultado: "Cobro automatizado de membresías con Mercado Pago, notificaciones oficiales con alta entregabilidad y presencia corporativa sólida.",
+    negocio: {
+      nombre: "Jota & Cía - Asesoría Contable",
+      instagram: "https://www.instagram.com/jotaycia/",
+      web: "https://jotaycia.com.ar/"
+    },
     tags: [TAGS.REACT, TAGS.MP, TAGS.MONGO, TAGS.NODE],
-    imagenes: ["/img/jota.png", "/img/jota2.png", "/img/jota3.png", "/img/jota4.png", "/img/jota5.png", "/img/jota6.png"],
+    imagenes: ["/img/jota.png", "/img/jota2.png", "/img/jota3.png", "/img/jota4.png", "/img/jota5.png", "/img/jota6.png", "/img/jota7.png"],
     link: "https://jotaycia.com.ar/",
-    github: "#",
     fecha: "Enero 2026"
-  },
-  {
-    id: "promesero",
-    titulo: "Desarrollo Web - El Promesero - Ecomerce",
-    categoria: "desarrollo",
-    descripcion: "Desarrollé esta plataforma para digitalizar la operación comercial de una fábrica de alfajores, enfocada tanto en la venta minorista como en el canal mayorista. El sistema permite a los comerciantes solicitar una cuenta al administrador para acceder a una lista de precios y condiciones de compra especiales. La solución centraliza toda la logística del negocio: mapeo de ubicaciones de locales, seguimiento detallado de pedidos y un sistema de roles diferenciados (Admin, Vendedor y Usuario) para que cada parte del equipo gestione lo que le corresponde. Está construido con React y MongoDB, logrando una base de datos dinámica que se banca todo el flujo de stock y facturación de forma organizada.",
-    tags: [TAGS.MONGO, TAGS.REACT, TAGS.NODE],
-    imagenes: ["/img/prome1.jpg", "/img/prome2.jpg", "/img/prome3.jpg", "/img/prome4.jpg"],
-    link: "elpromesero.com",
-    github: "#",
-    fecha: "Diciembre 2024"
-  },
-  {
-    id: "cheryl-store",
-    titulo: "Desarrollo Web - CHERYL 65 STORE - Sistema de punto de venta",
-    categoria: "desarrollo",
-    descripcion: "Desarrollé una aplicación web para un cotillón orientada a la gestión de ventas y control de stock en tiempo real. El sistema incluye módulos ABM de productos y categorías, un actualizador de precios y una sección para la gestión de caja. Elegí un desarrollo web con Angular para que el cliente pudiera monitorear el negocio y cargar ventas desde el celular. Como motor de base de datos y hosting utilicé Firebase, aprovechando su capacidad de actualización inmediata y escalabilidad. La arquitectura está pensada para ser ágil y funcional, cubriendo las necesidades operativas de un punto de venta con un único perfil de usuario(Las imagenes son con la base de datos de prueba, dado que no puedo mostrar información sensible de su negocio).",
-    tags: [TAGS.ANGULAR, TAGS.FIREBASE, TAGS.NODE],
-    imagenes: ["/img/chery.png", "/img/chery2.png", "/img/chery3.png", "/img/chery4.png", "/img/chery5.png",  "/img/chery6.png",  "/img/chery7.png",  "/img/chery8.png",  "/img/chery9.png", ],
-    link: "#",
-    github: "#",
-    fecha: "Julio 2025"
-  },
-  {
-    id: "portfolio-pro",
-    titulo: "Desarrollo Web - Portfolio Profesional",
-    categoria: "desarrollo",
-    descripcion: "Desarrollemi mi portfolio profesional, un espacio donde muestro quién soy, mis proyectos y redes sociales. Está desarrollado con Astro y busqué salir del diseño convencional de landing page, usando una estética de consola virtual para navegar cada sección. El sitio está desplegado en Firebase y centraliza todos mis desarrollos y accesos de contacto en una interfaz técnica y original.(Basado en el curso de Astro de MiduDev)",
-    tags: [TAGS.ASTRO, TAGS.REACT, TAGS.FIREBASE],
-    imagenes: ["/img/adri.png", "/img/adri2.png", "/img/adri3.png", "/img/adri4.png", "/img/adri5.png", "/img/adri6.png"],
-    link: "#",
-    github: "#",
-    fecha: "Marzo 2026"
-  },
-  {
-    id: "recetas-rebeldes",
-    titulo: "Desarrollo Web - Recetas Rebeldes - Blog CRUD",
-    categoria: "desarrollo",
-    descripcion: "Desarrollo es una aplicación web de recetas diseñada como proyecto final de curso, centrada en la gestión de contenido gastronómico y la interacción entre usuarios. El sistema permite el registro y login de perfiles, habilitando a cada usuario a crear, editar y eliminar sus propias recetas y comentarios. Para el control del sitio, implementé un rol de administrador con permisos totales sobre el contenido y la gestión de cuentas. Además, incluí un módulo de mensajería interna para la comunicación directa entre usuarios y el administrador. El proyecto fue desarrollado íntegramente con el framework Django, utiliza SQLite como motor de base de datos y se encuentra desplegado y operativo en PythonAnywhere.(Quizas falto algun freemwork para front pero ya era momento de entrega para mas adelante podria seguir picando codigo)",
-    tags: [TAGS.PYTHON, TAGS.DJANGO, TAGS.SQLITE],
-    imagenes: ["/img/recetas.jpg", "/img/recetas2.jpg", "/img/recetas3.jpg"],
-    link: "https://adnavarro.pythonanywhere.com/",
-    github: "#",
-    fecha: "Septiembre 2025"
-  },
-  {
-    id: "wali-rock",
-    titulo: "Desarrollo Web - Wali Rock - Portfolio",
-    categoria: "desarrollo",
-    descripcion: "Desarrollé una landing page para el músico Wali, priorizando una experiencia de usuario tipo Web App. Implementé una interfaz dinámica con navegación lateral para la discografía y trayectoria, optimizando el flujo en dispositivos móviles. Utilicé HTML5, Tailwind CSS para un diseño dark mode agresivo, y JavaScript vanilla para la gestión de estados y efectos 3D con Swiper.js, finalizando con un despliegue profesional en Firebase (A la espera que el artista me pase su contenido)",
-    tags: [TAGS.REACT, TAGS.NODE],
-    imagenes: ["/img/wali.png", "/img/wali2.png", "/img/wali3.png", "/img/wali4.png", "/img/wali1.png"],
-    link: "https://raices-7e12a.web.app/",
-    github: "#",
-    fecha: "Marzo 2026"
   },
   {
     id: "bi-analyst",
-    titulo: "Business Intelligence & Data Visualization Analyst",
-    categoria: "business",
-    descripcion: "Desarrollé este tablero en Grafana para medir el desempeño de MegaMarket en sus puntos de venta. El proyecto consistió en conectar una base de datos PostgreSQL, procesar miles de respuestas de auditoría y transformar esa data en KPIs de cumplimiento real. El dashboard permite filtrar por jerarquías (Jefe de Operación, Zona y Local) y desglosar el puntaje por áreas críticas como Cajas o Atención al Cliente. (Solo muestro uno pero tengo al rededor de 10 o 12 tableros de control los cuales no puedo mostrar por confidiencialidad de datos pero tengo tableros para auditorias de usarios, movimientos de tramites de una entidad publica entre otros)",
-    tags: [TAGS.PYTHON, TAGS.SQLITE],
-    imagenes: ["/img/grafana.png", "/img/grafana1.png", "/img/grafana2.png",  "/img/grafana3.png", "/img/grafana4.png"],
+    titulo: "BI MegaMarket: Dashboards & KPIs Ejecutivos",
+    dominio: "bi-megamarket.grafana",
+    estado: "produccion",
+    descripcion: "Dashboards ejecutivos en Grafana sobre PostgreSQL para análisis de KPIs masivos, cumplimiento jerárquico por zonas y auditoría operativa.",
+    problema: "Información comercial fragmentada en cientos de planillas Excel pesadas, lentas e imposibles de auditar.",
+    resultado: "Reemplazo total por métricas en vivo en 1 segundo: KPIs de venta y auditoría en tiempo real.",
+    tags: [TAGS.POSTGRES, TAGS.GRAFANA, TAGS.POWERBI, TAGS.PYTHON],
+    imagenes: ["/img/grafana.png", "/img/grafana1.png", "/img/grafana2.png", "/img/grafana3.png", "/img/grafana4.png"],
     link: "#",
-    github: "#",
-    fecha: "Enero 2026"
+    fecha: "2024 - 2026"
+  },
+  {
+    id: "dsroperia",
+    titulo: "DS Indumentaria: Gestión Comercial, Pedidos & Reventa",
+    dominio: "ds-indumentaria.app",
+    estado: "produccion",
+    descripcion: "Sistema integral para pedidos por lote y eventos deportivos: matriz de talles y colores, registro ágil de ventas directas / reventa con margen de costo y seguimiento de saldos a cobrar.",
+    problema: "Pedidos de ropa y conjuntos deportivos anotados en libretas, con confusiones de talles y cobranzas desordenadas.",
+    resultado: "Matriz exacta de talles por pedido, control estricto de señas y cobranzas, y balance neto en mano.",
+    negocio: {
+      nombre: "DS Indumentaria",
+      instagram: "https://www.instagram.com/dystupasion/"
+    },
+    tags: [TAGS.REACT, TAGS.FIREBASE],
+    imagenes: [
+      "/img/ds-indumentaria-ventas.png",
+      "/img/ds-indumentaria-registrar-venta.png",
+      "/img/ds-indumentaria-nuevo-evento.png",
+      "/img/ds-indumentaria-pedidos.png",
+      "/img/ds-indumentaria-anotar-gasto.png",
+      "/img/ds-indumentaria-gastos.png"
+    ],
+    link: "#",
+    fecha: "2026"
+  },
+  {
+    id: "roperia-boutique",
+    titulo: "Ropería: Sistema de Indumentaria, Lector & BI",
+    dominio: "roperia.app",
+    estado: "produccion",
+    descripcion: "Sistema integral de punto de venta e inventario para locales de indumentaria: lector de código de barras / pistola, control de stock por talles en letras y números, historial de ventas y dashboard de Business Intelligence.",
+    problema: "Falta de control exacto de prendas por talle y color en mostrador, demoras al cobrar y reportes de facturación desordenados.",
+    resultado: "Venta ágil con lector de barras, matriz de stock por talle en vivo y métricas de rendimiento y ventas en tiempo real.",
+    negocio: {
+      nombre: "Ropería"
+    },
+    tags: [TAGS.REACT, TAGS.FIREBASE],
+    imagenes: [
+      "/img/roperia-pos-mostrador.jpg",
+      "/img/roperia-inventario-talles.jpg",
+      "/img/roperia-nueva-prenda.png",
+      "/img/roperia-reportes-bi.png",
+      "/img/roperia-historial-ventas.png",
+      "/img/roperia-categorias.png"
+    ],
+    link: "#",
+    fecha: "2026"
+  },
+  {
+    id: "limpieza-willi",
+    titulo: "Energía+ Limpieza: Stock, Preparados Químicos & POS Offline",
+    dominio: "energia-mas.app",
+    estado: "produccion",
+    descripcion: "PWA offline-first para gestión de fábrica de productos de limpieza: calculadora de mezclas y formulación química con descuento automático de insumos, punto de venta móvil y balance de ganancias.",
+    problema: "Fórmulas químicas calculadas a ojo o en papel, roturas de stock imprevistas y ventas de reparto perdidas por falta de señal.",
+    resultado: "Cálculo milimétrico de costos y fórmulas químicas, ventas con cobro offline que sincronizan automáticamente y control total de márgenes netos.",
+    negocio: {
+      nombre: "Energía+ Limpieza",
+      whatsapp: "https://wa.me/5493624029977?text=Hola%20Energ%C3%ADa%2B,%20quisiera%20hacer%20un%20pedido"
+    },
+    tags: [TAGS.REACT, TAGS.FIREBASE],
+    imagenes: [
+      "/img/energia-punto-venta.png",
+      "/img/energia-stock-catalogo.png",
+      "/img/energia-fabricar-preparados.png",
+      "/img/energia-ganancias-balance.png",
+      "/img/energia-control-gastos.png",
+      "/img/energia-formula-quimica.png"
+    ],
+    link: "#",
+    fecha: "2026"
+  },
+  {
+    id: "turnero-ruidi",
+    titulo: "RUIDI: Turnero & Control de Taller Mecánico",
+    dominio: "turnero-ruidi.app",
+    estado: "produccion",
+    destacado: true,
+    descripcion: "PWA para talleres mecánicos: turnero con calendario interactivo y control de fosas disponibles, fichas de autos con diagnóstico y tiempos, cálculo de ganancia neta en mano de obra vs repuestos, y avisos por WhatsApp.",
+    problema: "Turnos y autos en espera desorganizados en pizarras o libretas, autos parados sin control de tiempos y dificultad para calcular la ganancia real libre de repuestos.",
+    resultado: "Control del flujo en taller (en espera, trabajando, listo retiro), margen exacto de mano de obra y comunicación al instante por WhatsApp.",
+    negocio: {
+      nombre: "Mauri RD / RUIDI Taller Mecánico"
+    },
+    tags: [TAGS.REACT, TAGS.FIREBASE],
+    imagenes: [
+      "/img/ruidi-taller-autos.png",
+      "/img/ruidi-ficha-vehiculo.png",
+      "/img/ruidi-turnero-calendario.png",
+      "/img/ruidi-nuevo-turno.png",
+      "/img/ruidi-costos-repuestos.png",
+      "/img/ruidi-finanzas-margen.png",
+      "/img/ruidi-config-capacidad.png"
+    ],
+    link: "#",
+    fecha: "2026"
+  },
+  {
+    id: "ferreteria",
+    titulo: "Ferretería San Luis: Terminal de Mostrador & Inventario",
+    dominio: "ferreteria-sanluis.app",
+    estado: "desarrollo",
+    descripcion: "Terminal de Punto de Venta para mostrador de ferretería con lector de código de barras (F4), control de stock por gavetas/estantes, bulonería por kilo/unidad, precios de costo con cálculo de margen % y ventas rápidas.",
+    problema: "Miles de artículos, bulones y cables sin ubicación clara en depósito, cambios constantes de costos y demoras al cobrar en mostrador.",
+    resultado: "Búsqueda instantánea por lector o código, ubicación exacta por gaveta y cálculo automático de precio de venta según margen.",
+    tags: [TAGS.REACT, TAGS.FIREBASE],
+    imagenes: [
+      "/img/ferreteria-pos-mostrador.jpg",
+      "/img/ferreteria-inventario-gavetas.jpg",
+      "/img/ferreteria-nuevo-articulo.png"
+    ],
+    link: "#",
+    fecha: "2026"
+  },
+  {
+    id: "polleria-javier",
+    titulo: "Avícola y Minimarket: POS con Balanza & Despiece",
+    dominio: "avicola-minimarket.app",
+    estado: "desarrollo",
+    descripcion: "Sistema integral para avícolas, carnicerías y minimarkets: punto de venta con balanza y códigos PLU, módulo de despiece y recetas de producción (transformación de cajones de pollo entero a cortes con cálculo de mermas y rendimiento), y solicitud rápida de insumos por WhatsApp.",
+    problema: "Ventas por kilo pesadas en balanzas separadas, falta de control en el despiece de cajones de pollo y mermas de carne difíciles de auditar.",
+    resultado: "Cobro ágil con balanza integrada, acreditación automática de stock tras el despiece y control exacto de rendimiento del 100%.",
+    tags: [TAGS.ANGULAR, TAGS.NODE, TAGS.POSTGRES],
+    imagenes: [
+      "/img/polleria-pos-balanza.jpg",
+      "/img/polleria-despiece-produccion.jpg",
+      "/img/polleria-productos-stock.jpg",
+      "/img/polleria-reposicion-insumos.jpg",
+      "/img/polleria-listado-ventas.jpg"
+    ],
+    link: "#",
+    fecha: "2026"
+  },
+  {
+    id: "legaltech",
+    titulo: "Nav Legal System: Gestión de Expedientes y Escribanía",
+    dominio: "nav-legal.app",
+    estado: "desarrollo",
+    descripcion: "Plataforma integral para estudios jurídicos y escribanías: control de expedientes judiciales, notariales y societarios, agenda de vencimientos de plazos fatales, bitácora de actuaciones, padrón de entidades y etapas dinámicas por tipo de trámite (datos y nombres anonimizados para resguardo de confidencialidad).",
+    problema: "Plazos fatales y audiencias dispersos en carpetas y agendas físicas, con riesgo de caducidad de instancias o vistas registrales.",
+    resultado: "Panel centralizado de vencimientos próximos, trazabilidad por profesional interviniente y estados de trámite en tiempo real.",
+    tags: [TAGS.REACT, TAGS.NODE, TAGS.POSTGRES],
+    imagenes: [
+      "/img/nav-legal-dashboard.png",
+      "/img/nav-legal-vencimientos.png",
+      "/img/nav-legal-expediente-detalle.png",
+      "/img/nav-legal-expedientes-lista.png",
+      "/img/nav-legal-entidades-clientes.png",
+      "/img/nav-legal-confirmar-plazo.png",
+      "/img/nav-legal-alta-expediente.png",
+      "/img/nav-legal-tipos-tramite.png",
+      "/img/nav-legal-nuevo-tipo-tramite.png"
+    ],
+    link: "#",
+    fecha: "2026"
+  },
+  {
+    id: "cafeteria-azure",
+    titulo: "Web API Cafetería (.NET 9 & Azure Cloud)",
+    dominio: "api-cafeteria.azurewebsites.net",
+    estado: "produccion",
+    descripcion: "Web API RESTful backend desarrollada en .NET 9 con Clean Architecture y OpenAPI / Swagger (Starbucks.Api). Implementa CRUD de productos, categorías, sabores y subida de imágenes a Azure Blob Storage, con persistencia en Azure SQL Database.",
+    problema: "Necesidad de una Web API pura y desacoplada, con contratos REST documentados en Swagger y alta disponibilidad en la nube para consumirse desde apps móviles o frontends.",
+    resultado: "Backend robusto en Microsoft Azure con documentación interactiva en Swagger, arquitectura limpia y 99.9% de uptime.",
+    tags: [TAGS.NET, TAGS.AZURE],
+    imagenes: ["/img/cafeteria-swagger-api.png"],
+    link: "#",
+    fecha: "2025 - 2026"
+  },
+  {
+    id: "cheryl-store",
+    titulo: "Cheryl 65 Store: Punto de Venta & Stock Móvil",
+    dominio: "cheryl65.web.app",
+    estado: "produccion",
+    descripcion: "Punto de Venta con Angular y Firebase para gestión de stock, ventas e inventario en tiempo real desde celulares o tablets de mostrador.",
+    problema: "Ventas en mostrador y ferias sin poder consultar stock en vivo desde el celular.",
+    resultado: "Stock en la nube actualizado al instante desde cualquier teléfono con cobro rápido.",
+    tags: [TAGS.ANGULAR, TAGS.FIREBASE, TAGS.NODE],
+    imagenes: [
+      "/img/chery.png",
+      "/img/chery1.png",
+      "/img/chery2.png",
+      "/img/chery3.png",
+      "/img/chery4.png",
+      "/img/chery5.png",
+      "/img/chery6.png",
+      "/img/chery7.png",
+      "/img/chery8.png",
+      "/img/chery9.png"
+    ],
+    link: "#",
+    fecha: "Julio 2025"
+  },
+  {
+    id: "mili-abogada",
+    titulo: "Estudio Jurídico Dra. Milagros: Landing Corporativa",
+    dominio: "estudio-milagrosnavarro.com",
+    estado: "produccion",
+    descripcion: "Sitio web corporativo en Astro y Tailwind CSS para máxima velocidad de carga, posicionamiento SEO local y captación de clientes por WhatsApp.",
+    problema: "Falta de presencia digital para recibir y filtrar consultas legales serias de clientes potenciales.",
+    resultado: "Landing page de alta conversión que llena la agenda de consultas directamente por WhatsApp.",
+    negocio: {
+      nombre: "Dra. Milagros Navarro",
+      instagram: "https://www.instagram.com/milagrosnav.abogada/",
+      whatsapp: "https://wa.me/543794921315"
+    },
+    tags: [TAGS.ASTRO],
+    imagenes: ["/img/miliabogada.jpg"],
+    link: "#",
+    fecha: "2026"
+  },
+  {
+    id: "wali-rock",
+    titulo: "Wali: Web App Oficial & Discografía",
+    dominio: "walirock.com",
+    estado: "produccion",
+    descripcion: "Landing page y Web App para el músico y artista Wali, con navegación lateral interactiva, reproductor visual de discografía, trayectoria y diseño dark mode con Swiper.js, desplegado en Firebase.",
+    problema: "Falta de una plataforma digital centralizada para difundir la discografía, fechas y trayectoria del artista de forma profesional.",
+    resultado: "Presencia web inmersiva para fans y prensa con acceso directo a música, redes y agenda.",
+    negocio: {
+      nombre: "Wali Rock",
+      instagram: "https://www.instagram.com/adrian.ameri/"
+    },
+    tags: [TAGS.REACT, TAGS.ASTRO],
+    imagenes: ["/img/wali.png", "/img/wali1.png", "/img/wali2.png", "/img/wali3.png", "/img/wali4.png"],
+    link: "#",
+    fecha: "2026"
+  },
+  {
+    id: "recetas-rebeldes",
+    titulo: "Recetas Rebeldes: Blog CRUD & Mensajería",
+    dominio: "adnavarro.pythonanywhere.com",
+    estado: "produccion",
+    descripcion: "Aplicación web en Django con autenticación por roles, mensajería interna y operaciones CRUD completas sobre SQLite.",
+    problema: "Plataforma de contenido gastronómico sin interacción comunitaria ni catálogo indexable.",
+    resultado: "Comunidad activa con recetas categorizadas y experiencia web fluida.",
+    tags: [TAGS.PYTHON, TAGS.DJANGO, TAGS.SQLITE],
+    imagenes: ["/img/recetas.jpg", "/img/recetas2.jpg", "/img/recetas3.jpg"],
+    link: "https://adnavarro.pythonanywhere.com/",
+    fecha: "2025"
   }
 ];
 ---
 
-<div class="flex flex-row justify-center gap-2 md:gap-4 mb-10 px-2 w-full overflow-hidden">
-    {['todos', 'desarrollo', 'business'].map((cat) => (
-      <button 
-        class={`filter-btn whitespace-nowrap px-4 md:px-6 py-2.5 rounded-full text-[9px] md:text-xs font-black border transition-all duration-300 uppercase tracking-widest flex-shrink
-          ${cat === 'todos' 
-            ? 'active text-emerald-400 border-emerald-500 bg-emerald-500/10 shadow-[0_0_15px_rgba(16,185,129,0.3)]' 
-            : 'text-white/40 border-white/10 hover:border-emerald-500/50 hover:text-emerald-400'}`}
-        data-category={cat}
+<div class="w-full max-w-7xl mx-auto px-1 sm:px-0">
+  
+  <!-- GRILLA DE PROYECTOS COMPACTA Y SUPER RESPONSIVE EN MÓVIL (1 COL EN CEL, 2 EN TABLET, 3 EN PC) -->
+  <div id="projects-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 w-full">
+    {PROYECTOS.map((proy, index) => (
+      <article 
+        class={`project-card reveal-on-scroll group bg-white dark:bg-zinc-900 border-2 ${proy.destacado ? 'border-emerald-500 ring-2 ring-emerald-500/20' : 'border-zinc-200 dark:border-zinc-700/80 hover:border-emerald-500 dark:hover:border-emerald-400'} rounded-2xl overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col shadow-md shadow-zinc-900/5 dark:shadow-black/50 ${index >= 6 ? 'extra-project hidden' : ''}`}
+        data-id={proy.id}
       >
-        {cat === 'todos' ? 'Todos' : cat === 'desarrollo' ? 'Desarrollo Web' : 'BI Analyst'}
-      </button>
+        <!-- BARRA SLIM TIPO VENTANA -->
+        <div class="bg-zinc-100/90 dark:bg-zinc-800/90 px-3.5 py-2.5 border-b border-zinc-200 dark:border-zinc-700 flex items-center justify-between text-[10px]">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span class="size-2.5 rounded-full bg-[#ff5f56]"></span>
+            <span class="size-2.5 rounded-full bg-[#ffbd2e]"></span>
+            <span class="size-2.5 rounded-full bg-[#27c93f]"></span>
+            <span class="ml-1.5 font-mono text-[10px] text-zinc-600 dark:text-zinc-300 font-bold truncate max-w-[130px] sm:max-w-[150px]">
+              {proy.dominio}
+            </span>
+          </div>
+
+          <div class="flex items-center gap-1 shrink-0">
+            {proy.estado === 'produccion' ? (
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-emerald-100 text-emerald-800 border border-emerald-300">
+                <span class="size-1.5 rounded-full bg-emerald-600"></span>
+                Producción
+              </span>
+            ) : (
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-amber-100 text-amber-800 border border-amber-300">
+                <span class="size-1.5 rounded-full bg-amber-600"></span>
+                Desarrollo
+              </span>
+            )}
+          </div>
+        </div>
+
+        <!-- MOCKUP COMPACTO EN ALTA RESOLUCIÓN (SIN RECORTES FORZADOS) -->
+        <div class="relative h-48 sm:h-52 w-full overflow-hidden bg-zinc-950/[0.04] dark:bg-zinc-950/50 border-b border-zinc-200 dark:border-zinc-700 cursor-pointer flex items-center justify-center p-2">
+          <!-- FONDO AMBIENTAL SUAVE -->
+          <img 
+            src={proy.imagenes[0]} 
+            alt="" 
+            aria-hidden="true"
+            class="absolute inset-0 w-full h-full object-cover filter blur-xl opacity-25 scale-110 pointer-events-none" 
+          />
+
+          <!-- IMAGEN COMPLETA NÍTIDA -->
+          <img 
+            src={proy.imagenes[0]} 
+            alt={proy.titulo} 
+            class="card-main-img max-h-full max-w-full object-contain relative z-10 rounded-lg drop-shadow-sm group-hover:scale-105 transition-transform duration-300" 
+            onerror="this.onerror=null; this.src='/img/prome1.jpg';"
+          />
+          
+          <div class="absolute inset-0 bg-black/0 group-hover:bg-black/15 transition-colors flex items-center justify-center z-15">
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-white/95 text-zinc-900 dark:bg-zinc-900/95 dark:text-zinc-100 group-hover:bg-emerald-600 group-hover:text-white transition-all shadow-md border border-zinc-200/80 dark:border-zinc-700">
+              <svg class="size-3 text-emerald-600 group-hover:text-white fill-current transition-colors" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+              <span>Ver Fotos</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- CUERPO DE LA TARJETA COMPACTO Y ORDENADO -->
+        <div class="p-4 flex flex-col flex-grow bg-white dark:bg-zinc-900">
+          
+          <!-- NEGOCIO / CLIENTE ASOCIADO DIRECTO -->
+          {proy.negocio && (
+            <div class="flex items-center justify-between gap-1.5 mb-1.5 pb-1.5 border-b border-zinc-100 text-[11px]">
+              <span class="text-zinc-600 font-mono text-[10px] truncate max-w-[150px] sm:max-w-[170px] font-bold">
+                {proy.negocio.nombre}
+              </span>
+              <div class="flex items-center gap-1 shrink-0">
+                {proy.negocio.instagram && (
+                  <a 
+                    href={proy.negocio.instagram} 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-pink-50 hover:bg-pink-100 border border-pink-200 text-pink-700 font-mono text-[9px] font-black transition-all"
+                    title={`Instagram de ${proy.negocio.nombre}`}
+                  >
+                    <InstagramIcon class="size-2.5 text-pink-600" />
+                    <span>IG</span>
+                  </a>
+                )}
+                {proy.negocio.whatsapp && (
+                  <a 
+                    href={proy.negocio.whatsapp} 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 font-mono text-[9px] font-black transition-all"
+                    title={`WhatsApp de ${proy.negocio.nombre}`}
+                  >
+                    <WhatsAppIcon class="size-2.5 text-[#25D366]" />
+                    <span>WPP</span>
+                  </a>
+                )}
+                {proy.negocio.web && (
+                  <a 
+                    href={proy.negocio.web} 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-zinc-50 hover:bg-zinc-100 border border-zinc-200 text-zinc-700 font-mono text-[9px] font-black transition-all"
+                    title={`Web de ${proy.negocio.nombre}`}
+                  >
+                    <svg class="size-2.5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    </svg>
+                    <span>Web</span>
+                  </a>
+                )}
+              </div>
+            </div>
+          )}
+
+          <!-- TÍTULO -->
+          <h3 class="text-sm sm:text-base font-black text-zinc-950 dark:text-white mb-1.5 leading-snug group-hover:text-emerald-600 transition-colors line-clamp-1">
+            {proy.titulo}
+          </h3>
+
+          <!-- DESCRIPCIÓN CORTA -->
+          <p class="text-zinc-600 dark:text-zinc-300 text-xs leading-relaxed mb-2.5 font-normal line-clamp-2">
+            {proy.descripcion}
+          </p>
+
+          <!-- RESULTADO REAL COMPACTO -->
+          {proy.resultado && (
+            <div class="mb-3 px-2.5 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300/80 dark:border-emerald-800 text-[11px] text-emerald-950 dark:text-emerald-100 leading-tight flex items-start gap-1.5">
+              <svg class="size-3 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+              </svg>
+              <span class="line-clamp-2 font-medium">{proy.resultado}</span>
+            </div>
+          )}
+
+          <!-- STACK DE TECNOLOGÍAS COMPACTO -->
+          <div class="flex flex-wrap gap-1 mt-auto mb-3">
+            {proy.tags.slice(0, 3).map((tag) => (
+              <span class={`inline-flex items-center gap-1 text-[9px] font-bold px-1.5 py-0.5 rounded border ${tag.class}`}>
+                <tag.icon class="size-2.5" />
+                {tag.name}
+              </span>
+            ))}
+            {proy.tags.length > 3 && (
+              <span class="text-[9px] font-mono font-bold text-zinc-600 dark:text-zinc-300 px-1 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700">
+                +{proy.tags.length - 3}
+              </span>
+            )}
+          </div>
+
+          <!-- BOTONES DE ACCIÓN COMPACTOS -->
+          <div class="pt-2.5 border-t border-zinc-200 dark:border-zinc-800 flex items-center gap-1.5">
+            <button 
+              type="button"
+              class="btn-open-project flex-1 py-2 px-3 rounded-xl bg-zinc-950 hover:bg-emerald-600 dark:bg-zinc-800 dark:hover:bg-emerald-600 text-white text-[11px] font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-sm hover:shadow-md"
+              data-id={proy.id}
+            >
+              <svg class="size-3 text-emerald-400 group-hover:text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+              <span>Fotos & Ficha</span>
+            </button>
+
+            {proy.link && proy.link !== "#" && (
+              <a 
+                href={proy.link} 
+                target="_blank" 
+                rel="noopener noreferrer"
+                class="py-2 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/50 dark:hover:bg-emerald-900/50 border border-emerald-300 dark:border-emerald-700 text-emerald-800 dark:text-emerald-200 text-[11px] font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-1 shrink-0 shadow-sm"
+              >
+                <span>Web</span>
+                <svg class="size-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </a>
+            )}
+          </div>
+        </div>
+      </article>
     ))}
-</div>
-<div class="w-full max-w-7xl mx-auto px-4 mb-8">
-  <div class="flex items-center justify-center gap-3 py-2 border-y border-white/5 bg-white/[0.01]">
-    <svg xmlns="http://www.w3.org/2000/svg" class="size-3 text-emerald-500/50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
-      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-    </svg>
+  </div>
 
-    <p class="text-[9px] md:text-[10px] uppercase tracking-[0.2em] text-white/40">
-      <span class="text-emerald-500/60 font-bold">Privacidad:</span> Muchos dashboards no son públicos por confidencialidad.Subire imagenes con versiones anonimizadas pronto.
-    </p>
-
-    <span class="size-1 rounded-full bg-emerald-500/40 shadow-[0_0_5px_rgba(16,185,129,0.5)]"></span>
+  <!-- BOTÓN PARA DESPLEGAR EL RESTO -->
+  <div class="flex justify-center mt-8">
+    <button 
+      id="btn-toggle-projects" 
+      type="button"
+      class="px-6 py-2.5 rounded-full bg-white border border-zinc-300 hover:border-emerald-500 hover:bg-emerald-50/50 text-zinc-800 hover:text-emerald-800 font-bold text-xs uppercase tracking-widest transition-all flex items-center gap-2 shadow-sm cursor-pointer group"
+    >
+      <span id="toggle-projects-text">Ver todos los proyectos ({PROYECTOS.length})</span>
+      <span id="toggle-projects-icon" class="text-sm text-emerald-600 group-hover:translate-y-0.5 transition-transform">↓</span>
+    </button>
   </div>
 </div>
-<div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-6 w-full max-w-7xl mx-auto px-2 md:px-4">
-  {PROYECTOS.map((proy) => (
-    <div 
-      class="project-card group cursor-pointer bg-gray-900 border border-gray-700 rounded-2xl overflow-hidden transition-all duration-300 flex flex-col hover:shadow-lg hover:-translate-y-1"
-      data-id={proy.id}
-      data-category={proy.categoria}
-    >
-      <div class="relative aspect-[16/10] overflow-hidden flex-none">
-        <img 
-          src={proy.imagenes[0]} 
-          alt={proy.titulo} 
-          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
-        />
-      </div>
 
-      <div class="p-3 md:p-4 flex flex-col gap-2 flex-grow">
-        <h3 class="text-[11px] md:text-sm font-bold text-gray-100 leading-tight line-clamp-2">
-          {proy.titulo}
-        </h3>
-
-      <div class="flex flex-wrap gap-1.5 mt-auto pt-2">
-  {proy.tags.map((tag) => (
-    <span class="text-[9px] md:text-[11px] px-2 py-0.5 rounded-full border border-gray-600 bg-gray-800 text-gray-300 font-medium">
-      {tag.name}
-    </span>
-  ))}
-</div>
-      </div>
-    </div>
-  ))}
-</div>
-
-<dialog id="project-modal" class="backdrop:bg-black/90 backdrop:backdrop-blur-sm bg-transparent p-0 m-auto fixed inset-0 z-[100] w-full h-full border-none">
-  <div class="flex items-center justify-center min-h-screen p-2 md:p-6">
-    <div class="bg-[#0d1624] border border-white/10 w-full max-w-5xl rounded-3xl shadow-2xl relative max-h-[95vh] overflow-y-auto">
-        <button id="close-modal" class="absolute top-4 right-4 z-[110] text-white/50 hover:text-white transition-colors bg-white/5 rounded-full p-2">
-            <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
-        <div id="modal-body" class="w-full"></div>
+<!-- MODAL VISOR EN ALTA DEFINICIÓN -->
+<dialog id="project-modal" class="backdrop:bg-black/70 backdrop:backdrop-blur-md bg-transparent p-0 m-auto fixed inset-0 z-[150] w-full h-full border-none">
+  <div class="flex items-center justify-center min-h-screen p-3 md:p-6">
+    <div class="bg-white border border-zinc-200 w-full max-w-4xl lg:max-w-5xl rounded-2xl sm:rounded-3xl shadow-2xl relative max-h-[94vh] sm:max-h-[88vh] overflow-y-auto md:overflow-hidden">
+      <button id="close-modal" class="absolute top-4 right-4 z-[160] text-zinc-600 hover:text-black transition-colors bg-zinc-100 hover:bg-zinc-200 rounded-full p-2 cursor-pointer">
+        <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+      <div id="modal-body" class="w-full"></div>
     </div>
   </div>
 </dialog>
 
+<!-- TEMPLATES DE DETALLE -->
 <div class="hidden">
-    {PROYECTOS.map(proy => (
-        <template id={`template-${proy.id}`}>
-            <ProyectosItem {...proy} />
-        </template>
-    ))}
+  {PROYECTOS.map(proy => (
+    <template id={`template-${proy.id}`}>
+      <ProyectosItem {...proy} />
+    </template>
+  ))}
 </div>
 
 <script is:inline>
-  function initProyectos() {
+  function setupProjects() {
+    const cards = document.querySelectorAll('.project-card');
     const modal = document.getElementById('project-modal');
     const modalBody = document.getElementById('modal-body');
-    const closeBtn = document.getElementById('close-modal');
-    const cards = document.querySelectorAll('.project-card');
-    const filters = document.querySelectorAll('.filter-btn');
+    const closeModal = document.getElementById('close-modal');
+    const toggleBtn = document.getElementById('btn-toggle-projects');
+    const toggleText = document.getElementById('toggle-projects-text');
+    const toggleIcon = document.getElementById('toggle-projects-icon');
 
-    // 1. FILTROS
-filters.forEach(btn => {
-  btn.addEventListener('click', () => {
-    const cat = btn.dataset.category;
-    
-    filters.forEach(b => {
-        // LIMPIEZA TOTAL: Quitamos clases de activo y de brillo
-        b.classList.remove('active', 'text-emerald-400', 'border-emerald-500', 'bg-emerald-500/10', 'shadow-[0_0_15px_rgba(16,185,129,0.3)]');
-        // Reset a estado "apagado"
-        b.classList.add('text-white/40', 'border-white/10');
+    let expanded = false;
+
+    // TOGGLE EXPANDIR / COLAPSAR
+    toggleBtn?.addEventListener('click', () => {
+      expanded = !expanded;
+      cards.forEach((card, index) => {
+        if (!expanded && index >= 6) {
+          card.classList.add('hidden');
+        } else {
+          card.classList.remove('hidden');
+        }
+      });
+
+      if (expanded) {
+        toggleText.innerText = 'Mostrar menos proyectos';
+        toggleIcon.innerText = '↑';
+      } else {
+        toggleText.innerText = `Ver todos los proyectos (${cards.length})`;
+        toggleIcon.innerText = '↓';
+      }
     });
 
-    // ACTIVACIÓN: Solo al que clickeamos
-    btn.classList.add('active', 'text-emerald-400', 'border-emerald-500', 'bg-emerald-500/10', 'shadow-[0_0_15px_rgba(16,185,129,0.3)]');
-    btn.classList.remove('text-white/40', 'border-white/10');
-
-    // Lógica de filtrado de cards...
-    cards.forEach(card => {
-        card.style.display = (cat === 'todos' || card.dataset.category === cat) ? 'flex' : 'none';
-    });
-  });
-});
-
-    // 2. LÓGICA MODAL
-    cards.forEach(card => {
-      card.addEventListener('click', () => {
-        const id = card.dataset.id;
-        const template = document.getElementById(`template-${id}`);
-        if (!template) return;
-
-        modalBody.innerHTML = template.innerHTML;
-        modal.showModal();
-        document.body.style.overflow = 'hidden';
-
-        // Disparar evento para que ProyectosItem.astro inicialice su switcher
-        window.dispatchEvent(new CustomEvent('modalOpened'));
-        
-        // Switcher manual de emergencia por si el CustomEvent falla
-        const thumbs = modalBody.querySelectorAll('.js-modal-thumb');
-        const mainImg = modalBody.querySelector('.js-modal-main-img');
-        thumbs.forEach(thumb => {
-            thumb.onclick = () => {
-                mainImg.style.opacity = '0';
-                setTimeout(() => {
-                    mainImg.src = thumb.src;
-                    mainImg.style.opacity = '1';
-                }, 150);
-            };
-        });
+    // APERTURA DE MODAL
+    document.querySelectorAll('.btn-open-project').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const id = btn.getAttribute('data-id');
+        openModalFor(id);
       });
     });
 
-    // CERRAR MODAL
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal || e.target === closeBtn || e.target.closest('#close-modal')) {
-        modal.close();
-        document.body.style.overflow = '';
+    cards.forEach(card => {
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('a') || e.target.closest('.btn-open-project')) return;
+        const id = card.getAttribute('data-id');
+        openModalFor(id);
+      });
+    });
+
+    let modalKeyHandler = null;
+
+    function openModalFor(id) {
+      const template = document.getElementById(`template-${id}`);
+      if (template && modal && modalBody) {
+        modalBody.innerHTML = '';
+        const clone = template.content.cloneNode(true);
+        modalBody.appendChild(clone);
+        modal.showModal();
+        document.body.style.overflow = 'hidden';
+
+        const mainImg = modalBody.querySelector('.js-modal-main-img');
+        const bgBlur = modalBody.querySelector('.js-modal-bg-blur');
+        const prevBtn = modalBody.querySelector('.js-carousel-prev');
+        const nextBtn = modalBody.querySelector('.js-carousel-next');
+        const counter = modalBody.querySelector('.js-carousel-counter');
+        const thumbBtns = Array.from(modalBody.querySelectorAll('.js-modal-thumb-btn'));
+
+        let currentIndex = 0;
+        const totalImages = thumbBtns.length > 0 ? thumbBtns.length : 1;
+
+        function goToImage(index) {
+          if (totalImages <= 0) return;
+          currentIndex = (index + totalImages) % totalImages;
+          
+          const targetBtn = thumbBtns[currentIndex];
+          if (!targetBtn) return;
+          const targetThumb = targetBtn.querySelector('.js-modal-thumb');
+          const targetSrc = targetThumb ? targetThumb.src : null;
+          if (!targetSrc) return;
+
+          if (mainImg) {
+            mainImg.style.opacity = '0.25';
+            setTimeout(() => {
+              mainImg.src = targetSrc;
+              if (bgBlur) bgBlur.src = targetSrc;
+              mainImg.style.opacity = '1';
+            }, 90);
+          }
+
+          if (counter) {
+            counter.innerText = `${currentIndex + 1} / ${totalImages}`;
+          }
+
+          thumbBtns.forEach((btn, i) => {
+            const thumb = btn.querySelector('.js-modal-thumb');
+            if (i === currentIndex) {
+              btn.classList.add('border-emerald-500', 'ring-2', 'ring-emerald-500/40');
+              btn.classList.remove('border-zinc-200');
+              if (thumb) {
+                thumb.classList.add('opacity-100');
+                thumb.classList.remove('opacity-70');
+              }
+              btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+            } else {
+              btn.classList.remove('border-emerald-500', 'ring-2', 'ring-emerald-500/40');
+              btn.classList.add('border-zinc-200');
+              if (thumb) {
+                thumb.classList.remove('opacity-100');
+                thumb.classList.add('opacity-70');
+              }
+            }
+          });
+        }
+
+        prevBtn?.addEventListener('click', (e) => {
+          e.stopPropagation();
+          goToImage(currentIndex - 1);
+        });
+
+        nextBtn?.addEventListener('click', (e) => {
+          e.stopPropagation();
+          goToImage(currentIndex + 1);
+        });
+
+        thumbBtns.forEach((btn, index) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            goToImage(index);
+          });
+        });
+
+        if (modalKeyHandler) window.removeEventListener('keydown', modalKeyHandler);
+        modalKeyHandler = (e) => {
+          if (!modal.open) return;
+          if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            goToImage(currentIndex - 1);
+          } else if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            goToImage(currentIndex + 1);
+          }
+        };
+        window.addEventListener('keydown', modalKeyHandler);
+        // MANEJADOR DE PESTAÑAS (SOLUCIÓN vs STACK)
+        const tabBtns = modalBody.querySelectorAll('.js-tab-btn');
+        const tabResumen = modalBody.querySelector('.js-tab-content-resumen');
+        const tabStack = modalBody.querySelector('.js-tab-content-stack');
+
+        tabBtns.forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const tab = btn.getAttribute('data-tab');
+            tabBtns.forEach(b => {
+              b.classList.remove('bg-white', 'text-zinc-950', 'shadow-2xs');
+              b.classList.add('text-zinc-600');
+            });
+            btn.classList.add('bg-white', 'text-zinc-950', 'shadow-2xs');
+            btn.classList.remove('text-zinc-600');
+
+            if (tab === 'resumen') {
+              tabResumen?.classList.remove('hidden');
+              tabStack?.classList.add('hidden');
+            } else {
+              tabResumen?.classList.add('hidden');
+              tabStack?.classList.remove('hidden');
+            }
+          });
+        });
+
       }
+    }
+
+    const closeDialog = () => {
+      if (modal && modal.open) {
+        modal.close();
+        document.body.style.overflow = 'auto';
+        if (modalBody) modalBody.innerHTML = '';
+        if (modalKeyHandler) {
+          window.removeEventListener('keydown', modalKeyHandler);
+          modalKeyHandler = null;
+        }
+      }
+    };
+
+    closeModal?.addEventListener('click', closeDialog);
+    modal?.addEventListener('click', (e) => {
+      if (e.target === modal) closeDialog();
     });
   }
 
-  document.addEventListener('astro:page-load', initProyectos);
-  initProyectos();
+  document.addEventListener('DOMContentLoaded', setupProjects);
+  document.addEventListener('astro:page-load', setupProjects);
 </script>
-
-<style>
-  /* 1. ESTADO ACTIVO: El brillo verde */
-  .filter-btn.active {
-    color: #34d399 !important; /* emerald-400 */
-    border-color: rgba(52, 211, 153, 0.5) !important;
-    background-color: rgba(52, 211, 153, 0.1) !important;
-    text-shadow: 0 0 10px rgba(52, 211, 153, 0.5);
-    box-shadow: 0 0 20px rgba(52, 211, 153, 0.15);
-    pointer-events: none; /* Evita re-clicks innecesarios */
-  }
-
-  /* 2. HOVER SUTIL: Para los botones que no están activos */
-  .filter-btn:not(.active):hover {
-    color: white;
-    border-color: rgba(52, 211, 153, 0.4);
-    background-color: rgba(255, 255, 255, 0.05);
-   
-  }
-
-  /* 3. MODAL Y SCROLLBAR */
-  dialog::backdrop {
-    background: rgba(0, 0, 0, 0.9);
-    backdrop-filter: blur(8px);
-  }
-
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
-  }
-  .no-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-
-  /* Animación suave para cuando aparecen/desaparecen cards */
-  .project-card {
-    animation: fadeIn 0.4s ease-out forwards;
-  }
-
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-</style>

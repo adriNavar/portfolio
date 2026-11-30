@@ -1,32 +1,53 @@
 ---
-import GmailIcon from '../components/icons/Gmail.astro';
+import GmailIcon from './icons/Gmail.astro';
 import LinkedIn from './icons/LinkedIn.astro';
 import WhatsAppIcon from './icons/WhatsApp.astro';
 const currentYear = new Date().getFullYear();
 ---
-<footer class="opacity-95 w-full mx-auto container lg:max-w-4xl md:max-w-2xl mb-10 flex justify-center mt-[-2rem] relative z-10 px-4">
-  <div class="rounded-3xl md:rounded-full border border-emerald-500/40 bg-[#050505]/95 backdrop-blur-xl w-full px-8 py-6 md:py-4 flex flex-col md:flex-row items-center justify-between gap-6 shadow-[0_-15px_30px_rgba(0,0,0,0.9)] transition-all duration-500 hover:border-emerald-400/60">
+<footer class="w-full mx-auto max-w-3xl mb-8 mt-6 flex justify-center px-4 relative z-10">
+  <div class="w-full sm:w-auto rounded-2xl sm:rounded-full border border-zinc-200 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md px-5 py-2.5 flex flex-col sm:flex-row items-center justify-between sm:gap-6 gap-3 shadow-md shadow-zinc-900/5 transition-all">
     
-    <div class="flex gap-x-4 order-2 md:order-1">
-      <a href="https://linkedin.com/in/adrian-navarro-arg/" target="_blank" class="size-9 bg-white/90 rounded-full flex items-center justify-center hover:scale-110 transition-all hover:bg-white shadow-lg shadow-emerald-500/10" aria-label="LinkedIn">
-        <LinkedIn class="size-5 text-[#0077b5]" />
+    <!-- Redes -->
+    <div class="flex items-center gap-2 order-2 sm:order-1">
+      <a 
+        href="https://linkedin.com/in/adrian-navarro-arg/" 
+        target="_blank" 
+        rel="noopener noreferrer"
+        class="size-8 bg-zinc-50 dark:bg-zinc-800 hover:bg-emerald-50 dark:hover:bg-zinc-700 rounded-full flex items-center justify-center hover:scale-105 transition-all border border-zinc-200 dark:border-zinc-700 shadow-2xs" 
+        aria-label="LinkedIn"
+      >
+        <LinkedIn class="size-4 text-[#0077b5]" />
       </a>
       
-      <a href="https://wa.me/543794921315" target="_blank" class="size-9 bg-white/90 rounded-full flex items-center justify-center hover:scale-110 transition-all hover:bg-white shadow-lg shadow-emerald-500/10" aria-label="WhatsApp">
-        <WhatsAppIcon class="size-5 text-[#25D366]" />
+      <a 
+        href="https://wa.me/543794921315" 
+        target="_blank" 
+        rel="noopener noreferrer"
+        class="size-8 bg-zinc-50 dark:bg-zinc-800 hover:bg-emerald-50 dark:hover:bg-zinc-700 rounded-full flex items-center justify-center hover:scale-105 transition-all border border-zinc-200 dark:border-zinc-700 shadow-2xs" 
+        aria-label="WhatsApp"
+      >
+        <WhatsAppIcon class="size-4 text-[#25D366]" />
       </a>
 
-      <a href="mailto:adridonorione@gmail.com" class="size-9 bg-white/90 rounded-full flex items-center justify-center hover:scale-110 transition-all hover:bg-white shadow-lg shadow-emerald-500/10" aria-label="Email">
-        <GmailIcon class="size-5 text-[#EA4335]"/>
+      <a 
+        href="mailto:adridonorione@gmail.com" 
+        class="size-8 bg-zinc-50 dark:bg-zinc-800 hover:bg-emerald-50 dark:hover:bg-zinc-700 rounded-full flex items-center justify-center hover:scale-105 transition-all border border-zinc-200 dark:border-zinc-700 shadow-2xs" 
+        aria-label="Email"
+      >
+        <GmailIcon class="size-4 text-[#EA4335]"/>
       </a>
     </div>
 
-    <span class="text-emerald-400 text-[10px] md:text-xs font-mono tracking-[0.4em] uppercase order-1 md:order-2 text-center drop-shadow-[0_0_10px_rgba(16,185,129,0.5)]">
-      Corrientes • Argentina
-    </span>
-
-    <div class="text-white/50 text-[9px] md:text-[10px] font-mono text-center md:text-right order-3">
-      © {currentYear} • <span class="text-emerald-200/40 italic font-bold">Adrián Navarro.</span>
+    <!-- Ubicación -->
+    <div class="flex items-center gap-1.5 text-[11px] font-mono font-bold text-zinc-700 dark:text-zinc-300 tracking-wider uppercase order-1 sm:order-2">
+      <span class="size-1.5 rounded-full bg-emerald-500"></span>
+      <span>Corrientes • Argentina</span>
     </div>
+
+    <!-- Copyright -->
+    <div class="text-[11px] font-mono text-zinc-500 dark:text-zinc-400 text-center order-3">
+      © {currentYear} • <span class="text-zinc-950 dark:text-white font-bold">Adrián Navarro</span>
+    </div>
+
   </div>
 </footer>

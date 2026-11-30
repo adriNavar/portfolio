@@ -1,182 +1,184 @@
 ---
-import ExperienciaItem from './ExperienciaItem.astro';
 import Net from './icons/Net.astro';
 import Angular from './icons/Angular.astro';
 import Postgres from './icons/Sql.astro';
 import PowerBI from './icons/Powerbi.astro';
-import Grafana from './icons/Grafa.astro';
+import Grafana from './icons/Grafana.astro';
 import Jenkins from './icons/Jenkins.astro';
 import N8n from './icons/N8n.astro';
 import Firebase from './icons/Firebase.astro';
-import AstroIcon from './icons/Astro.astro';
-import ReactIcon from './icons/React.astro';   
-import MoviIcon from './icons/Movi.astro';
-import TelefonicaIcon from './icons/Telefonica.astro';
-import CallIcon from './icons/Call.astro';
-import AtentoIcon from './icons/Atento.astro';
+import ReactIcon from './icons/React.astro';
+import AzureIcon from './icons/Azure.astro';
+import NeonIcon from './icons/Neon.astro';
+import DockerIcon from './icons/Docker.astro';
 
-const EXPERIENCIA = [
-   {
-    id: 'freelance',
-    fecha: 'Ene 2024 - Presente',
-    titulo: 'Desarrollador Web Freelance',
-    empresa: 'PROYECTOS INDEPENDIENTES',
-    items: [
-        { 
-            text: 'Desarrollo aplicaciones a medida para profesionales, abarcando el ciclo completo: desde la toma de requerimientos hasta el despliegue. Trabajando en equipo con colegas, creo landing pages, e-commerce, sistemas de gestión y tableros de control, además de encargarme de la optimización y limpieza de bases de datos.', 
-            icons: [AstroIcon, Angular, Net, Firebase, ReactIcon] 
-        }
+const EXPERIENCIAS = [
+  {
+    fecha: 'Enero 2024 — Presente',
+    actual: true,
+    titulo: 'Software Engineer Freelance & Líder Técnico',
+    empresa: 'Proyectos Independientes',
+    descripcion: 'Lidero el ciclo completo de vida del software en proyectos particulares: desde el relevamiento funcional y diseño de arquitectura, hasta la gestión y asignación de tareas a programadores colaboradores, control de calidad, puesta en producción y mantenimiento.',
+    logros: [
+      'Coordinación técnica y gestión ágil mediante tableros Jira y Trello (Scrum / Kanban).',
+      'Desarrollo de sistemas de Punto de Venta (POS) transaccionales, control de stock, caja y cuentas corrientes.',
+      'Modelado de bases de datos relacionales en PostgreSQL (Neon Tech) y NoSQL en Firebase Firestore.',
+      'Integración de APIs REST, pasarelas de pago automáticas (Mercado Pago) y notificaciones con Brevo.',
+      'Despliegues en la nube: Microsoft Azure (App Services, SQL, Blob Storage), Firebase y Vercel.'
     ],
-},
-    {
-    id: 'syk',
-    fecha: 'Jul 2022 - Presente',
-    titulo: 'FullStack & Data Analyst',
-    empresa: 'SYK S.A (DIRECCIÓN GENERAL DE CATASTRO CORRIENTES)',
-    items: [
-        { 
-            text: 'Actualmente me desempeño como Full Stack Developer en SYK S.A. para la Dirección General de Catastro provincial. Me encargo de desarrollar nuevos módulos, mantener sistemas legacy, optimizar bases de datos y gestionar el ciclo de vida del software en metodologías ágiles. Entre mis principales logros, desarrollé un sistema propio de automatización de despliegues para entornos .NET y creé dashboards estratégicos en tiempo real para facilitar la toma de decisiones.', 
-            icons: [Net, Angular, Postgres, PowerBI, Grafana, Jenkins, N8n] 
-        }
+    tags: [
+      { name: '.NET / C#', icon: Net, class: 'border-purple-200 text-purple-700 bg-purple-50' },
+      { name: 'Angular', icon: Angular, class: 'border-red-200 text-red-700 bg-red-50' },
+      { name: 'React & Next.js', icon: ReactIcon, class: 'border-teal-200 text-teal-700 bg-teal-50' },
+      { name: 'Neon Tech', icon: NeonIcon, class: 'border-emerald-200 text-emerald-700 bg-emerald-50' },
+      { name: 'Microsoft Azure', icon: AzureIcon, class: 'border-zinc-300 text-zinc-700 bg-zinc-100' },
+      { name: 'Firebase', icon: Firebase, class: 'border-amber-200 text-amber-700 bg-amber-50' },
+      { name: 'Docker', icon: DockerIcon, class: 'border-teal-200 text-teal-700 bg-teal-50' }
+    ]
+  },
+  {
+    fecha: 'Junio 2022 — Presente',
+    actual: true,
+    titulo: 'Full Stack Developer & Data Analyst',
+    empresa: 'SYK S.A. (Dirección General de Catastro Corrientes)',
+    descripcion: 'Desarrollo y mantenimiento de aplicaciones críticas para la Dirección General de Catastro provincial. Optimización de sistemas legacy, modelado de bases de datos de gran escala y dashboards para toma de decisiones ejecutivas.',
+    logros: [
+      'Desarrollo y mantenimiento de aplicaciones críticas para la Dirección General de Catastro.',
+      'Implementación de nuevos módulos y optimización de código Legacy en .NET y Angular.',
+      'Diseño y optimización de consultas y modelos de datos en PostgreSQL.',
+      'Desarrollo de dashboards ejecutivos y KPIs estratégicos con Grafana y Power BI.',
+      'Automatización de despliegues (CI/CD): Implementación de scripts en PowerShell para compilación, despliegue y puesta en producción de aplicaciones .NET.',
+      'Desarrollo y mantenimiento de APIs REST.',
+      'Gestión del ciclo de vida del software y seguimiento de tareas utilizando Git, Trello y metodologías ágiles.'
     ],
-},
- {
-        id: 'atento',
-        fecha: 'Jul 2018 - Feb 2022',
-        titulo: 'Soporte Técnico Especializado',
-        empresa: 'ATENTO S.A. CHACO',
-        items: [
-            { 
-                text: 'Brindé soporte técnico y atención personalizada a usuarios de Movistar (Fibra Óptica, ADSL, VOIP y TV). Me enfoqué en el diagnóstico ágil y la resolución de incidencias, priorizando siempre la empatía, la comunicación clara y la satisfacción total del cliente en cada interacción.', 
-                icons: [
-                    '/img/atento.png',
-                    '/img/movi.png',
-                    '/img/tele.png',
-                    '/img/soporte.png'
-                ] 
-            }
-        ],
-    }
+    tags: [
+      { name: '.NET / C#', icon: Net, class: 'border-purple-200 text-purple-700 bg-purple-50' },
+      { name: 'Angular', icon: Angular, class: 'border-red-200 text-red-700 bg-red-50' },
+      { name: 'PostgreSQL', icon: Postgres, class: 'border-emerald-200 text-emerald-700 bg-emerald-50' },
+      { name: 'Grafana', icon: Grafana, class: 'border-orange-200 text-orange-700 bg-orange-50' },
+      { name: 'Power BI', icon: PowerBI, class: 'border-amber-200 text-amber-700 bg-amber-50' },
+      { name: 'PowerShell CI/CD', icon: null, class: 'border-zinc-300 text-zinc-700 bg-zinc-100' },
+      { name: 'IIS / Windows Server', icon: null, class: 'border-zinc-300 text-zinc-700 bg-zinc-100' },
+      { name: 'Jenkins & n8n', icon: Jenkins, class: 'border-pink-200 text-pink-700 bg-pink-50' }
+    ]
+  },
+  {
+    fecha: 'Marzo 2022 — Junio 2022',
+    actual: false,
+    titulo: 'Pasantía — Help Desk & Soporte SQL',
+    empresa: 'Dirección General de Catastro Corrientes',
+    descripcion: 'Pasantía técnica brindando soporte informático interno y asistencia técnica sobre bases de datos catastrales.',
+    logros: [
+      'Soporte técnico a usuarios internos y asistencia sobre base de datos mediante consultas SQL.',
+      'Configuración de equipos y redes operativas.',
+      'Diagnóstico y resolución de incidencias técnicas en puestos de trabajo.'
+    ],
+    tags: [
+      { name: 'Consultas SQL', icon: Postgres, class: 'border-emerald-200 text-emerald-700 bg-emerald-50' },
+      { name: 'Redes & Conectividad', icon: null, class: 'border-zinc-300 text-zinc-700 bg-zinc-100' },
+      { name: 'Help Desk', icon: null, class: 'border-amber-200 text-amber-700 bg-amber-50' }
+    ]
+  },
+  {
+    fecha: 'Julio 2018 — Febrero 2022',
+    actual: false,
+    titulo: 'Asesor Telefónico de Soporte Técnico Especializado',
+    empresa: 'Atento S.A. Chaco',
+    descripcion: 'Soporte técnico integral para clientes Movistar en servicios de conectividad y telecomunicaciones.',
+    logros: [
+      'Soporte técnico especializado para clientes Movistar (Fibra Óptica, ADSL, telefonía IP).',
+      'Diagnóstico y resolución de incidencias técnicas en configuraciones de red y routers.',
+      'Atención al cliente con altos estándares de calidad y resolución en primer contacto.'
+    ],
+    tags: [
+      { name: 'Fibra Óptica & ADSL', icon: null, class: 'border-emerald-200 text-emerald-700 bg-emerald-50' },
+      { name: 'Diagnóstico de Redes', icon: null, class: 'border-zinc-300 text-zinc-700 bg-zinc-100' },
+      { name: 'Atención al Cliente', icon: null, class: 'border-amber-200 text-amber-700 bg-amber-50' }
+    ]
+  }
 ];
 ---
 
-<div class="w-full mt-2 font-sans relative"> <div class="flex flex-row justify-between items-center mb-4 border-b border-white/10 pb-4">
-        <div class="flex items-center gap-3">
-            <div class="size-2 rounded-full bg-emerald-500 animate-pulse"></div>
-            <!-- <span class="text-[10px] font-mono text-white/30 uppercase tracking-[0.2em] hidden sm:inline">
-                Trayectoria.sh
-            </span> -->
+<div class="w-full max-w-4xl mx-auto">
+  <!-- BOTÓN SUPERIOR PARA VER CV -->
+  <div class="flex justify-end mb-8">
+    <button 
+      class="btn-ver group flex items-center gap-2 px-5 py-2.5 bg-emerald-50 border border-emerald-300 rounded-full hover:bg-emerald-100 hover:border-emerald-400 hover:shadow-md transition-all cursor-pointer"
+      data-img="/img/AN-CV.pdf" 
+      data-title="CURRICULUM VITAE - ADRIÁN EDUARDO NAVARRO"
+    >
+      <svg class="size-4 text-emerald-600 group-hover:scale-110 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+      </svg>
+      <span class="text-emerald-900 font-bold text-xs uppercase tracking-wider">Ver CV Completo en PDF</span>
+    </button>
+  </div>
+
+  <!-- LÍNEA DE TIEMPO VERTICAL CONTINUA -->
+  <div class="relative border-l-2 border-emerald-500/30 ml-4 md:ml-6 pl-6 md:pl-10 space-y-12">
+    {EXPERIENCIAS.map((exp) => (
+      <div class="relative group reveal-on-scroll">
+        <!-- PUNTO / INDICADOR EN LA LÍNEA -->
+        <div class="absolute -left-[31px] md:-left-[47px] top-1.5 flex items-center justify-center size-8 md:size-9 rounded-full bg-white border-2 border-emerald-500 shadow-sm">
+          <span class={`size-2.5 rounded-full ${exp.actual ? 'bg-emerald-600' : 'bg-emerald-500'}`}></span>
         </div>
 
-        <button 
-            class="btn-ver group flex items-center gap-x-2 px-4 py-1.5 bg-emerald-500/5 border border-emerald-500/30 rounded-full hover:bg-emerald-500/20 hover:border-emerald-500 transition-all cursor-pointer shadow-lg"
-            data-img="/img/AN-CV.pdf" 
-            data-title="CURRICULUM VITAE"
-        >
-            <svg class="size-4 text-emerald-400 group-hover:scale-110 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        <!-- TARJETA DE EXPERIENCIA BLANCA CON CONTORNO LIMPIO Y LETRAS OSCURAS -->
+        <div class="p-6 md:p-8 rounded-3xl bg-white border border-zinc-200/90 hover:border-emerald-500/50 shadow-md hover:shadow-xl transition-all duration-300">
+          
+          <!-- CABECERA -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-2">
+            <h3 class="text-xl md:text-2xl font-black text-zinc-950 group-hover:text-emerald-700 transition-colors">
+              {exp.titulo}
+            </h3>
+            <span class="inline-flex items-center self-start md:self-auto px-3 py-1 rounded-full text-[11px] font-mono font-bold tracking-wider uppercase border border-emerald-300 bg-emerald-50 text-emerald-800">
+              {exp.fecha}
+            </span>
+          </div>
+
+          <!-- EMPRESA (TONO ÁMBAR / ORO) -->
+          <div class="text-xs md:text-sm font-bold text-amber-800 tracking-wide uppercase font-mono mb-4 flex items-center gap-2">
+            <svg class="size-4 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
             </svg>
-            <span class="text-emerald-400 font-black text-[10px] uppercase tracking-tighter">Ver CV Completo</span>
-        </button>
-    </div>
-    <ol class="flex flex-col md:flex-row w-full gap-y-0 md:gap-y-0 mb-6 relative">      
-        {EXPERIENCIA.map(exp => (
-            <ExperienciaItem {...exp} />
-        ))}
-    </ol>
+            <span>{exp.empresa}</span>
+          </div>
 
-   <div class="hidden md:block w-full">
-  {EXPERIENCIA.map(exp => (
-    <div id={`pc-details-${exp.id}`} class="pc-details hidden w-full p-8 bg-emerald-950/10 border-l-4 border-emerald-500 rounded-r-2xl animate-in fade-in slide-in-from-top-4">
-      <h4 class="text-sm font-black text-emerald-400 uppercase mb-6 tracking-[0.2em] font-mono">Tareas — {exp.titulo}</h4>
-      {exp.items ? (
-        <div class="grid grid-cols-1 gap-8">
-          {exp.items.map(item => (
-            <div class="flex flex-col gap-6"> 
-              <p class="text-white/80 text-sm italic leading-relaxed">• {item.text}</p>
-              
-              <div class="flex flex-wrap justify-center gap-10 mt-2 border-t border-white/5 pt-8">
-                {item.icons?.map((icon, i) => {
-                  
-                  // 1. LÓGICA PARA IMÁGENES (Atento)
-                  if (typeof icon === 'string') {
-                    return (
-                      <div class={`size-12 flex items-center justify-center animate-blink delay-${(i % 4) + 1}`}>
-                        <img 
-                          src={icon} 
-                          alt="Logo tecnología" 
-                          class="max-w-full max-h-full object-contain"
-                        />
-                      </div>
-                    );
-                  }
+          <!-- RESUMEN EN ALTO CONTRASTE -->
+          <p class="text-zinc-900 font-medium text-sm md:text-base leading-relaxed mb-5">
+            {exp.descripcion}
+          </p>
 
-                  // 2. LÓGICA PARA SVGs (Freelance / SYK)
-                  const Icon = icon;
-                  return (
-                    <div class={`size-8 text-emerald-400 flex items-center justify-center animate-blink delay-${(i % 4) + 1} drop-shadow-[0_0_8px_rgba(52,211,153,0.4)]`}>
-                      <Icon class="w-full h-full" />
-                    </div>
-                  );
-                })}
+          <!-- VIÑETAS DE LOGROS -->
+          <div class="mb-6 space-y-2.5 border-t border-zinc-100 pt-4">
+            <span class="text-[11px] font-mono uppercase tracking-widest text-zinc-800 font-black block mb-2">
+              Responsabilidades y Logros:
+            </span>
+            {exp.logros.map((logro) => (
+              <div class="flex items-start gap-2.5 text-xs md:text-sm text-zinc-800 font-medium leading-relaxed">
+                <span class="text-emerald-600 font-black text-base leading-none select-none">›</span>
+                <span>{logro}</span>
               </div>
+            ))}
+          </div>
+
+          <!-- STACK TECNOLÓGICO -->
+          <div class="border-t border-zinc-100 pt-4">
+            <span class="text-[10px] font-mono uppercase tracking-widest text-zinc-800 font-black block mb-2.5">
+              Stack y Tecnologías:
+            </span>
+            <div class="flex flex-wrap gap-2">
+              {exp.tags.map((tag) => (
+                <span class={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold border ${tag.class} shadow-xs`}>
+                  {tag.icon && <tag.icon class="size-3.5" />}
+                  {tag.name}
+                </span>
+              ))}
             </div>
-          ))}
+          </div>
+
         </div>
-      ) : <p class="text-white/60 italic text-sm">{exp.items}</p>}
-    </div>
-  ))}
+      </div>
+    ))}
+  </div>
 </div>
-</div>
-
-<script is:inline>
-    document.querySelectorAll('.exp-trigger').forEach(trigger => {
-        trigger.addEventListener('click', () => {
-            const id = trigger.getAttribute('data-id');
-            const isMobile = window.innerWidth < 768;
-
-            // 1. RESETEAR TODOS LOS BOTONES A VERDE ESMERALDA
-            document.querySelectorAll('.exp-trigger').forEach(t => {
-                t.classList.remove('bg-white/10', 'text-white/60', 'border-white/20', 'shadow-none');
-                t.classList.add('bg-emerald-600', 'text-[#050505]', 'border-emerald-500', 'shadow-[0_0_15px_rgba(16,185,129,0.3)]');
-            });
-
-            // 2. LÓGICA DE DESPLIEGUE (PC / CELU)
-            let contentToToggle;
-            if (isMobile) {
-                const item = trigger.closest('li');
-                contentToToggle = item.querySelector('.mobile-details');
-            } else {
-                contentToToggle = document.getElementById(`pc-details-${id}`);
-            }
-
-            const wasHidden = contentToToggle.classList.contains('hidden');
-
-            // Cerrar todos los contenidos
-            document.querySelectorAll('.mobile-details, .pc-details').forEach(el => el.classList.add('hidden'));
-
-            // 3. SI SE ABRE, CAMBIAR EL BOTÓN A GRIS (ESTADO ACTIVO)
-            if (wasHidden) {
-                contentToToggle.classList.remove('hidden');
-                
-                // Cambiamos el color del botón clickeado a GRIS
-                trigger.classList.remove('bg-emerald-600', 'text-[#050505]', 'border-emerald-500', 'shadow-[0_0_15px_rgba(16,185,129,0.3)]');
-                trigger.classList.add('bg-white/10', 'text-white/60', 'border-white/20', 'shadow-none');
-            }
-        });
-    });
-</script>
-
-<style>
-  @keyframes terminal-blink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.3; }
-  }
-  .animate-blink {
-    animation: terminal-blink 2.5s infinite ease-in-out;
-  }
-  .delay-1 { animation-delay: 0.4s; }
-  .delay-2 { animation-delay: 0.8s; }
-  .delay-3 { animation-delay: 1.2s; }
-  .delay-4 { animation-delay: 1.6s; }
-</style>

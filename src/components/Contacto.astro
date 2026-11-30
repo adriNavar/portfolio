@@ -5,54 +5,80 @@ import WhatsAppIcon from './icons/WhatsApp.astro';
 import GitHubIcon from './icons/GitHub.astro';
 ---
 
-<div class="max-w-4xl mx-auto py-8 px-2 sm:px-4">
-  <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
+<div class="max-w-3xl mx-auto pt-2 pb-0 px-2 sm:px-4">
+  <div class="reveal-on-scroll bg-white border border-zinc-200/90 rounded-3xl p-6 md:p-8 shadow-md">
     
-    <div class="md:col-span-4 flex flex-col items-center justify-center gap-6 border-b md:border-b-0 md:border-r border-white/10 pb-10 md:pb-0 md:pr-10">
-      <h3 class="text-emerald-400 font-mono text-[10px] uppercase tracking-[0.3em] mb-2 font-black">Redes Sociales</h3>
-      
-      <div class="flex flex-row md:flex-col gap-4 sm:gap-6 items-center justify-center">
-        <a href="https://linkedin.com/in/adrian-navarro-arg/" target="_blank" class="size-11 sm:size-12 bg-white rounded-full flex items-center justify-center hover:scale-110 transition shadow-lg shadow-emerald-500/10">
-            <LinkedInIcon class="size-5 sm:size-6 text-[#0077b5]" />
+    <!-- CANALES DIRECTOS EN HORIZONTAL -->
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pb-6 mb-6 border-b border-zinc-200">
+      <h3 class="text-emerald-800 font-mono text-xs uppercase tracking-[0.25em] font-black">
+        Canales Directos
+      </h3>
+
+      <div class="flex flex-row items-center gap-3">
+        <a href="https://linkedin.com/in/adrian-navarro-arg/" target="_blank" rel="noopener noreferrer" class="p-3 bg-white border-2 border-emerald-500 rounded-full hover:border-emerald-600 hover:bg-emerald-50 hover:scale-110 transition-all text-zinc-900 shadow-sm" title="LinkedIn">
+          <LinkedInIcon class="size-5 text-[#0077b5]" />
         </a>
 
-        <a href="https://github.com/adriNavar" target="_blank" class="size-11 sm:size-12 bg-white rounded-full flex items-center justify-center hover:scale-110 transition shadow-lg shadow-emerald-500/10">
-            <GitHubIcon class="size-5 sm:size-6 text-[#181717]" />
+        <a href="https://github.com/adriNavar" target="_blank" rel="noopener noreferrer" class="p-3 bg-white border-2 border-emerald-500 rounded-full hover:border-emerald-600 hover:bg-emerald-50 hover:scale-110 transition-all text-zinc-900 shadow-sm" title="GitHub">
+          <GitHubIcon class="size-5 text-zinc-900" />
         </a>
 
-        <a href="mailto:adridonorione@gmail.com" class="size-11 sm:size-12 bg-white rounded-full flex items-center justify-center hover:scale-110 transition shadow-lg shadow-emerald-500/10">
-            <GmailIcon class="size-5 sm:size-6 text-[#EA4335]"/>
+        <a href="mailto:adridonorione@gmail.com" class="p-3 bg-white border-2 border-emerald-500 rounded-full hover:border-emerald-600 hover:bg-emerald-50 hover:scale-110 transition-all text-zinc-900 shadow-sm" title="Email">
+          <GmailIcon class="size-5 text-[#EA4335]" />
         </a>
 
-        <a href="https://wa.me/543794921315" target="_blank" class="size-11 sm:size-12 bg-white rounded-full flex items-center justify-center hover:scale-110 transition shadow-lg shadow-emerald-500/10">
-            <WhatsAppIcon class="size-5 sm:size-6 text-[#25D366]" />
+        <a href="https://wa.me/543794921315" target="_blank" rel="noopener noreferrer" class="p-3 bg-white border-2 border-emerald-500 rounded-full hover:border-emerald-600 hover:bg-[#25D366]/10 hover:scale-110 transition-all text-zinc-900 shadow-sm" title="WhatsApp">
+          <WhatsAppIcon class="size-5 text-[#25D366]" />
         </a>
       </div>
     </div>
 
-    <div id="form-container" class="md:col-span-8 w-full">
-      <h2 class="text-2xl md:text-3xl font-bold text-white mb-8 flex items-center justify-center md:justify-start gap-3">
-        <svg class="size-7 md:size-8 text-emerald-400 drop-shadow-[0_0_8px_rgba(52,211,153,0.4)]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-        </svg>
-        Enviame un mensaje
+    <!-- FORMULARIO -->
+    <div id="form-container" class="w-full">
+      <h2 class="text-xl md:text-2xl font-black text-zinc-950 mb-6">
+        Envíame un mensaje directo
       </h2>
       
       <form action="https://formspree.io/f/mlgglkbj" method="POST" class="grid grid-cols-1 gap-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <input type="text" name="name" placeholder="Tu nombre" required 
-            class="bg-white border border-white/20 rounded-2xl px-6 py-4 text-sm md:text-base text-black outline-none focus:ring-4 focus:ring-emerald-400/30 transition-all placeholder:text-black/40 shadow-inner" 
-          />
-          <input type="email" name="email" placeholder="Tu email" required 
-            class="bg-white border border-white/20 rounded-2xl px-6 py-4 text-sm md:text-base text-black outline-none focus:ring-4 focus:ring-emerald-400/30 transition-all placeholder:text-black/40 shadow-inner" 
-          />
+          <div>
+            <label class="block text-xs font-mono uppercase tracking-wider text-zinc-900 font-bold mb-1.5">Tu Nombre</label>
+            <input 
+              type="text" 
+              name="name" 
+              placeholder="Ej. Juan Pérez" 
+              required 
+              class="w-full bg-zinc-50 border border-zinc-300 focus:bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 rounded-xl px-4 py-3.5 text-sm text-zinc-950 outline-none transition-all placeholder:text-zinc-400 font-medium shadow-xs" 
+            />
+          </div>
+          <div>
+            <label class="block text-xs font-mono uppercase tracking-wider text-zinc-900 font-bold mb-1.5">Tu Email</label>
+            <input 
+              type="email" 
+              name="email" 
+              placeholder="juan@empresa.com" 
+              required 
+              class="w-full bg-zinc-50 border border-zinc-300 focus:bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 rounded-xl px-4 py-3.5 text-sm text-zinc-950 outline-none transition-all placeholder:text-zinc-400 font-medium shadow-xs" 
+            />
+          </div>
         </div>
-        <textarea name="message" rows="5" placeholder="¿En qué puedo ayudarte?" required 
-          class="bg-white border border-white/20 rounded-2xl px-6 py-4 text-sm md:text-base text-black outline-none focus:ring-4 focus:ring-emerald-400/30 transition-all resize-none placeholder:text-black/40 shadow-inner"
-        ></textarea>
+
+        <div>
+          <label class="block text-xs font-mono uppercase tracking-wider text-zinc-900 font-bold mb-1.5">Mensaje o Consulta</label>
+          <textarea 
+            name="message" 
+            rows="4" 
+            placeholder="¿Qué sistema necesitas desarrollar o en qué te puedo ayudar?" 
+            required 
+            class="w-full bg-zinc-50 border border-zinc-300 focus:bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 rounded-xl px-4 py-3.5 text-sm text-zinc-950 outline-none transition-all resize-none placeholder:text-zinc-400 font-medium shadow-xs"
+          ></textarea>
+        </div>
         
-        <button type="submit" class="bg-emerald-400 text-[#050505] font-black py-4 rounded-2xl hover:bg-emerald-300 transition-all active:scale-95 shadow-xl shadow-emerald-500/20 font-mono text-xs md:text-sm uppercase tracking-widest">
-          ENVIAR MENSAJE
+        <button 
+          type="submit" 
+          class="w-full py-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs md:text-sm uppercase tracking-widest transition-all active:scale-[0.98] shadow-md cursor-pointer"
+        >
+          Enviar Mensaje
         </button>
       </form>
     </div>
@@ -67,7 +93,7 @@ import GitHubIcon from './icons/GitHub.astro';
     e.preventDefault();
     const formData = new FormData(form as HTMLFormElement);
     const button = form.querySelector('button');
-    if (button) button.innerText = "EJECUTANDO...";
+    if (button) button.innerText = "ENVIANDO...";
 
     try {
       const response = await fetch((form as HTMLFormElement).action, {
@@ -77,13 +103,13 @@ import GitHubIcon from './icons/GitHub.astro';
       });
 
       if (response.ok) {
-        alert("¡Mensaje enviado con éxito! Te contacto pronto.");
+        alert("¡Mensaje enviado con éxito! Te contacto a la brevedad.");
         (form as HTMLFormElement).reset();
       } else {
-        alert("Hubo un error. Intentá de nuevo.");
+        alert("Hubo un error al enviar. Por favor comunicate vía WhatsApp o LinkedIn.");
       }
     } catch (error) {
-      alert("Error de conexión.");
+      alert("Error de conexión. Podés escribir directamente a adridonorione@gmail.com");
     } finally {
       if (button) button.innerText = "ENVIAR MENSAJE";
     }

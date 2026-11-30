@@ -1,1 +1,102 @@
 @import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* MALLA DE PUNTOS DINÁMICA (CLARO / OSCURO) */
+#bg-dots-grid {
+  background-color: #f0f2f5;
+  background-image: radial-gradient(#cbd5e1 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+}
+
+html.dark #bg-dots-grid {
+  background-color: #09090b !important;
+  background-image: radial-gradient(#27272a 1.5px, transparent 1.5px) !important;
+}
+
+/* REGLAS GLOBALES PARA MODO OSCURO (NEGRO) */
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark body {
+  background-color: #09090b !important;
+  color: #f4f4f5 !important;
+}
+
+html.dark .bg-white {
+  background-color: #121215 !important;
+  border-color: #27272a !important;
+  color: #f4f4f5 !important;
+}
+
+html.dark .bg-zinc-50,
+html.dark .bg-zinc-50\/70,
+html.dark .bg-zinc-50\/80 {
+  background-color: #18181b !important;
+  border-color: #27272a !important;
+  color: #f4f4f5 !important;
+}
+
+html.dark .bg-zinc-100 {
+  background-color: #27272a !important;
+  border-color: #3f3f46 !important;
+  color: #f4f4f5 !important;
+}
+
+html.dark .text-zinc-950,
+html.dark .text-zinc-900 {
+  color: #fafafa !important;
+}
+
+html.dark .text-zinc-800,
+html.dark .text-zinc-700 {
+  color: #d4d4d8 !important;
+}
+
+html.dark .text-zinc-600,
+html.dark .text-zinc-500 {
+  color: #a1a1aa !important;
+}
+
+html.dark .border-zinc-200,
+html.dark .border-zinc-200\/90,
+html.dark .border-zinc-200\/80,
+html.dark .border-zinc-100 {
+  border-color: #27272a !important;
+}
+
+html.dark input,
+html.dark textarea {
+  background-color: #18181b !important;
+  border-color: #3f3f46 !important;
+  color: #fafafa !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #71717a !important;
+}
+
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none !important;
+  scrollbar-width: none !important;
+}

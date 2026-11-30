@@ -1,96 +1,331 @@
 ---
+import InstagramIcon from './icons/Instagram.astro';
+import WhatsAppIcon from './icons/WhatsApp.astro';
+
 interface Props {
   titulo: string;
   descripcion: string;
+  problema?: string;
+  resultado?: string;
   link?: string;
   github?: string;
   imagenes: string[];
   tags: { name: string; class: string; icon: any }[];
   fecha?: string;
+  estado?: string;
+  negocio?: {
+    nombre: string;
+    instagram?: string;
+    whatsapp?: string;
+    web?: string;
+  };
+  caracteristicas?: string[];
+  stackDetalle?: {
+    frontend?: string;
+    backend?: string;
+    infra?: string;
+    herramientas?: string;
+  };
 }
 
-const { titulo, descripcion, link, github, imagenes, tags, fecha } = Astro.props;
+const { titulo, descripcion, problema, resultado, link, github, imagenes, tags, fecha, estado, negocio, caracteristicas, stackDetalle } = Astro.props;
+const defaultImg = (imagenes && imagenes.length > 0) ? imagenes[0] : '/img/prome1.jpg';
 ---
 
-<div class="flex flex-col md:flex-row gap-8 w-full p-4 md:p-6 text-left">
-  <div class="w-full md:w-3/5">
-    <div class="relative rounded-xl border-2 border-white/10 shadow-2xl overflow-hidden bg-black/40 aspect-video">
+<div class="flex flex-col md:flex-row gap-4 md:gap-6 w-full p-3.5 sm:p-5 md:p-6 text-left bg-white text-zinc-950">
+  
+  <!-- COLUMNA IZQUIERDA: CARRUSEL EN TAMAÑO ÓPTIMO Y TRAY DE MINIATURAS ENMARCADO -->
+  <div class="w-full md:w-1/2 flex flex-col justify-start gap-2.5">
+    <!-- VISOR PRINCIPAL -->
+    <div class="relative rounded-2xl border border-zinc-200 shadow-md overflow-hidden bg-zinc-950 h-[220px] sm:h-[270px] md:h-[330px] lg:h-[350px] flex items-center justify-center p-2 group js-carousel-container select-none">
+      <!-- FONDO AMBIENTAL DESENFOCADO -->
       <img 
-        class="js-modal-main-img w-full h-full object-cover transition-opacity duration-300" 
-        src={imagenes[0]} 
-        alt={titulo} 
+        class="js-modal-bg-blur absolute inset-0 w-full h-full object-cover filter blur-2xl opacity-35 scale-110 pointer-events-none transition-all duration-300" 
+        src={defaultImg} 
+        alt="" 
+        aria-hidden="true"
       />
+
+      <!-- IMAGEN PRINCIPAL COMPLETA -->
+      <img 
+        class="js-modal-main-img max-h-full max-w-full object-contain relative z-10 rounded-xl drop-shadow-xl transition-opacity duration-150" 
+        src={defaultImg} 
+        alt={titulo} 
+        onerror="this.onerror=null; this.src='/img/prome1.jpg';"
+      />
+      
+      {estado && (
+        <div class="absolute top-2.5 left-2.5 z-20">
+          {estado === 'produccion' ? (
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-emerald-100 text-emerald-900 border border-emerald-300 shadow-sm">
+              <span class="size-1.5 rounded-full bg-emerald-600"></span>
+              Producción
+            </span>
+          ) : (
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-amber-100 text-amber-900 border border-amber-300 shadow-sm">
+              <span class="size-1.5 rounded-full bg-amber-600"></span>
+              Desarrollo
+            </span>
+          )}
+        </div>
+      )}
+
+      <!-- CONTROLES CARRUSEL (FLECHAS) -->
+      {imagenes && imagenes.length > 1 && (
+        <>
+          <button 
+            type="button" 
+            class="js-carousel-prev absolute left-2 top-1/2 -translate-y-1/2 z-30 p-2 rounded-full bg-black/60 hover:bg-black/90 text-white backdrop-blur-md transition-all opacity-85 hover:opacity-100 hover:scale-110 cursor-pointer shadow-md border border-white/20 focus:outline-none" 
+            aria-label="Foto anterior"
+            title="Foto anterior (←)"
+          >
+            <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <button 
+            type="button" 
+            class="js-carousel-next absolute right-2 top-1/2 -translate-y-1/2 z-30 p-2 rounded-full bg-black/60 hover:bg-black/90 text-white backdrop-blur-md transition-all opacity-85 hover:opacity-100 hover:scale-110 cursor-pointer shadow-md border border-white/20 focus:outline-none" 
+            aria-label="Foto siguiente"
+            title="Foto siguiente (→)"
+          >
+            <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+
+          <!-- CONTADOR -->
+          <div class="absolute bottom-2.5 right-2.5 z-30 px-2.5 py-0.5 rounded-full bg-black/80 text-white text-[10px] font-mono font-bold backdrop-blur-md border border-white/20 shadow-xs flex items-center gap-1">
+            <svg class="size-3 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            <span class="js-carousel-counter">1 / {imagenes.length}</span>
+          </div>
+        </>
+      )}
     </div>
 
-    <div class="grid grid-cols-4 gap-2 mt-4">
-      {imagenes.map((img, index) => (
-        <div class="aspect-video relative rounded-lg border border-white/10 overflow-hidden cursor-pointer hover:border-yellow-200 transition-all group bg-black/40">
-          <img 
-            src={img} 
-            class="js-modal-thumb w-full h-full object-cover opacity-50 group-hover:opacity-100 transition-opacity" 
-            alt={`Miniatura ${index + 1}`}
-          />
+    <!-- TRAY DE MINIATURAS ENMARCADO Y DESTACADO (SIN ESPACIO BLANCO VACÍO) -->
+    {imagenes && imagenes.length > 1 && (
+      <div class="p-2 sm:p-2.5 rounded-2xl bg-zinc-100/80 border border-zinc-200 shadow-2xs">
+        <div class="flex items-center justify-between mb-1.5 px-0.5">
+          <div class="flex items-center gap-1.5">
+            <span class="size-1.5 rounded-full bg-emerald-600"></span>
+            <span class="text-[10px] font-mono uppercase font-black text-zinc-900 tracking-wider">
+              Galería de Fotos ({imagenes.length})
+            </span>
+          </div>
+          <span class="text-[10px] font-mono text-zinc-600 font-bold">
+            ← Deslizá o tocá para ver →
+          </span>
         </div>
-      ))}
+
+        <div class="js-modal-thumbs-strip flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar scroll-smooth">
+          {imagenes.map((img, index) => (
+            <button 
+              type="button"
+              data-index={index}
+              class={`js-modal-thumb-btn h-12 w-16 shrink-0 relative rounded-xl border-2 ${index === 0 ? 'border-emerald-500 ring-2 ring-emerald-500/50 bg-white' : 'border-zinc-300 bg-white/90'} overflow-hidden cursor-pointer hover:border-emerald-500 hover:scale-105 transition-all group p-0.5 flex items-center justify-center shadow-xs focus:outline-none`}
+              title={`Foto ${index + 1}`}
+            >
+              <img 
+                src={img} 
+                class={`js-modal-thumb max-h-full max-w-full object-contain ${index === 0 ? 'opacity-100' : 'opacity-70'} group-hover:opacity-100 transition-opacity pointer-events-none`} 
+                alt={`Miniatura ${index + 1}`}
+                onerror="this.onerror=null; this.src='/img/prome1.jpg';"
+              />
+            </button>
+          ))}
+        </div>
+      </div>
+    )}
+
+    <!-- PIE DEL VISOR: ALTO CONTRASTE -->
+    <div class="flex items-center justify-end text-[11px] font-mono px-0.5">
+      <span class="text-zinc-800 font-bold bg-zinc-100 border border-zinc-200 px-2 py-0.5 rounded text-[10px]">
+        {imagenes && imagenes.length > 1 ? 'Navegación con flechas activa' : 'Captura oficial'}
+      </span>
     </div>
-    <p class="mt-6 text-white/20 text-[10px] font-mono uppercase tracking-widest">Trabajado en {fecha || '2025'}</p>
   </div>
 
-  <div class="w-full md:w-2/5 flex flex-col">
-    <h3 class="text-2xl font-bold text-yellow-200/90 mb-4">{titulo}</h3>
-    
-    <p class="text-gray-300 text-sm leading-relaxed mb-6">
-      {descripcion}
-    </p>
-    
-    <div class="mb-8">
-        <h4 class="text-white/40 text-[10px] font-bold uppercase mb-3 tracking-wider">Tecnologías</h4>
-        <ul class="flex flex-wrap gap-2">
+  <!-- COLUMNA DERECHA: PESTAÑAS (ZERO SCROLL, RÁPIDO DE LEER) -->
+  <div class="w-full md:w-1/2 flex flex-col justify-between pt-1 md:pt-0 pr-0 md:pr-10">
+    <div>
+      <!-- ENCABEZADO -->
+      <h3 class="text-base sm:text-lg md:text-xl font-black text-zinc-950 mb-1 leading-snug">{titulo}</h3>
+
+      <!-- CLIENTE / NEGOCIO (COMPACTO) -->
+      {negocio && (
+        <div class="mb-2.5 p-2 rounded-xl bg-zinc-50 border border-zinc-200 flex items-center justify-between">
+          <div class="flex items-center gap-1.5 truncate">
+            <span class="text-[9px] font-mono uppercase text-zinc-600 font-black">Cliente:</span>
+            <span class="text-xs font-black text-zinc-950 truncate">{negocio.nombre}</span>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            {negocio.instagram && (
+              <a 
+                href={negocio.instagram} 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                class="px-2 py-0.5 rounded bg-white border border-zinc-300 hover:border-pink-500 text-zinc-900 text-[10px] font-bold font-mono flex items-center gap-1 shadow-2xs"
+              >
+                <InstagramIcon class="size-2.5 text-pink-600" />
+                <span>IG</span>
+              </a>
+            )}
+            {negocio.whatsapp && (
+              <a 
+                href={negocio.whatsapp} 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                class="px-2 py-0.5 rounded bg-white border border-zinc-300 hover:border-emerald-500 text-zinc-900 text-[10px] font-bold font-mono flex items-center gap-1 shadow-2xs"
+              >
+                <WhatsAppIcon class="size-2.5 text-[#25D366]" />
+                <span>WPP</span>
+              </a>
+            )}
+            {negocio.web && (
+              <a 
+                href={negocio.web} 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                class="px-2 py-0.5 rounded bg-white border border-zinc-300 hover:border-emerald-500 text-zinc-900 text-[10px] font-bold font-mono flex items-center gap-1 shadow-2xs"
+              >
+                <svg class="size-2.5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+                <span>Web</span>
+              </a>
+            )}
+          </div>
+        </div>
+      )}
+
+      <!-- SELECTOR DE PESTAÑAS (SOLUCIÓN vs STACK) -->
+      <div class="flex items-center p-0.5 rounded-xl bg-zinc-100 border border-zinc-200 mb-2.5 text-xs font-mono font-bold">
+        <button 
+          type="button" 
+          class="js-tab-btn flex-1 py-1.5 px-3 rounded-lg text-center transition-all bg-white text-zinc-950 shadow-2xs cursor-pointer font-bold text-xs uppercase tracking-wider" 
+          data-tab="resumen"
+        >
+          Solución & Negocio
+        </button>
+        <button 
+          type="button" 
+          class="js-tab-btn flex-1 py-1.5 px-3 rounded-lg text-center transition-all text-zinc-600 hover:text-zinc-950 cursor-pointer font-bold text-xs uppercase tracking-wider" 
+          data-tab="stack"
+        >
+          Stack Tecnológico
+        </button>
+      </div>
+
+      <!-- PESTAÑA 1: SOLUCIÓN & IMPACTO (RESUMIDO, DIRECTO) -->
+      <div class="js-tab-content-resumen space-y-2">
+        <!-- DESCRIPCIÓN CONCISA -->
+        <p class="text-zinc-800 text-xs leading-relaxed font-normal">
+          {descripcion}
+        </p>
+
+        <!-- IMPACTO REAL / MÉTRICAS -->
+        {(problema || resultado) && (
+          <div class="p-2.5 rounded-xl bg-zinc-50 border border-zinc-200 space-y-1.5 text-xs">
+            {problema && (
+              <div class="leading-snug">
+                <span class="font-bold text-red-700 font-mono text-[10px] uppercase tracking-wide mr-1">Antes:</span>
+                <span class="text-zinc-700">{problema}</span>
+              </div>
+            )}
+            {resultado && (
+              <div class="leading-snug border-t border-zinc-200 pt-1.5">
+                <span class="font-bold text-emerald-800 font-mono text-[10px] uppercase tracking-wide mr-1">Impacto:</span>
+                <span class="text-zinc-950 font-bold">{resultado}</span>
+              </div>
+            )}
+          </div>
+        )}
+
+        <!-- FUNCIONALIDADES CLAVE (SI EXISTEN, MÁXIMO 3 COMPACTAS) -->
+        {caracteristicas && caracteristicas.length > 0 && (
+          <div class="p-2 rounded-xl bg-emerald-50/50 border border-emerald-200/80">
+            <span class="text-[10px] font-mono uppercase font-black text-emerald-900 block mb-1">Puntos Clave:</span>
+            <ul class="space-y-1 text-[11px] text-zinc-900">
+              {caracteristicas.slice(0, 3).map((item) => (
+                <li class="flex items-start gap-1.5 leading-snug">
+                  <span class="size-1.5 rounded-full bg-emerald-600 shrink-0 mt-1.5"></span>
+                  <span set:html={item}></span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+
+      <!-- PESTAÑA 2: STACK & TÉCNICO (DESGLOSADO Y COMPLETO) -->
+      <div class="js-tab-content-stack hidden space-y-2.5">
+        <!-- TAGS PILLS -->
+        <div>
+          <span class="text-[10px] font-mono uppercase font-bold text-zinc-700 block mb-1">Tecnologías Principales:</span>
+          <ul class="flex flex-wrap gap-1">
             {tags.map((tag) => (
-              <li class={`flex items-center gap-x-1.5 rounded-md text-[10px] font-bold py-1 px-2 border ${tag.class}`}>
-                <tag.icon class="size-3" />
+              <li class={`flex items-center gap-1 rounded-md text-[9px] font-bold py-0.5 px-2 border ${tag.class}`}>
+                <tag.icon class="size-2.5" />
                 {tag.name}
               </li>
             ))}
           </ul>
+        </div>
+
+        <!-- DETALLE TÉCNICO E INFRAESTRUCTURA -->
+        {stackDetalle ? (
+          <div class="p-2.5 rounded-xl bg-zinc-50 border border-zinc-200 text-xs text-zinc-950 space-y-1.5 font-sans">
+            {stackDetalle.frontend && (
+              <div class="leading-snug">
+                <strong class="font-mono text-zinc-950 font-bold text-[11px]">Frontend:</strong> <span class="text-zinc-800">{stackDetalle.frontend}</span>
+              </div>
+            )}
+            {stackDetalle.backend && (
+              <div class="leading-snug">
+                <strong class="font-mono text-zinc-950 font-bold text-[11px]">Backend & BD:</strong> <span class="text-zinc-800">{stackDetalle.backend}</span>
+              </div>
+            )}
+            {stackDetalle.infra && (
+              <div class="leading-snug">
+                <strong class="font-mono text-zinc-950 font-bold text-[11px]">Infraestructura:</strong> <span class="text-zinc-800">{stackDetalle.infra}</span>
+              </div>
+            )}
+            {stackDetalle.herramientas && (
+              <div class="leading-snug">
+                <strong class="font-mono text-zinc-950 font-bold text-[11px]">Librerías / Tools:</strong> <span class="text-zinc-800">{stackDetalle.herramientas}</span>
+              </div>
+            )}
+          </div>
+        ) : (
+          <div class="p-3 rounded-xl bg-zinc-50 border border-zinc-200 text-xs text-zinc-800 space-y-1">
+            <p>Arquitectura optimizada para producción, alta velocidad de respuesta y seguridad de datos.</p>
+          </div>
+        )}
+      </div>
     </div>
 
-    <footer class="mt-auto flex flex-col gap-3">
-       {link && link !== "#" && (
-    <a href={link} target="_blank" class="w-full text-center py-3 bg-emerald-400 text-[#050505] rounded-xl font-black text-[11px] uppercase tracking-widest hover:bg-emerald-300 hover:shadow-[0_0_25px_rgba(52,211,153,0.4)] transition-all duration-300 shadow-[0_0_15px_rgba(52,211,153,0.2)]">
-        Visitar Sitio Oficial
-    </a>
+    <!-- BOTÓN DE ACCIÓN INFERIOR (COMPACTO) -->
+    <div class="mt-3 pt-2.5 border-t border-zinc-200">
+      {link && link !== "#" ? (
+        <a 
+          href={link} 
+          target="_blank" 
+          rel="noopener noreferrer"
+          class="w-full text-center py-2 px-3 bg-emerald-600 text-white rounded-xl font-black text-xs uppercase tracking-wider hover:bg-emerald-500 hover:shadow-md transition-all flex items-center justify-center gap-1.5 shadow-sm cursor-pointer"
+        >
+          <span>Visitar Sitio Oficial</span>
+          <svg class="size-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
+        </a>
+      ) : (
+        <div class="w-full text-center py-2 px-3 rounded-xl bg-zinc-100 border border-zinc-300 text-zinc-900 text-[11px] font-mono font-bold">
+          Sistema privado / Demo local disponible
+        </div>
       )}
-        {github && github !== "#" && (
-            <a href={github} target="_blank" class="w-full text-center py-3 bg-white/5 border border-white/10 rounded-xl text-white font-bold text-xs hover:bg-white/10 transition-all">
-                Ver Código en GitHub
-            </a>
-        )}
-    </footer>
+    </div>
   </div>
 </div>
-
-<script>
-  // Lógica de intercambio de imágenes para el modal
-  function setupModalSwitcher() {
-    const thumbs = document.querySelectorAll('.js-modal-thumb');
-    thumbs.forEach(thumb => {
-      thumb.addEventListener('click', (e) => {
-        const parent = (e.target as HTMLElement).closest('.w-full.md\\:w-3\\/5');
-        const mainImg = parent?.querySelector('.js-modal-main-img') as HTMLImageElement;
-        const newSrc = (e.target as HTMLImageElement).src;
-        
-        if (mainImg) {
-          mainImg.style.opacity = '0';
-          setTimeout(() => {
-            mainImg.src = newSrc;
-            mainImg.style.opacity = '1';
-          }, 200);
-        }
-      });
-    });
-  }
-
-  // Ejecutar cuando se abra el modal (esto lo llamaremos desde el padre)
-  window.addEventListener('modalOpened', setupModalSwitcher);
-</script>

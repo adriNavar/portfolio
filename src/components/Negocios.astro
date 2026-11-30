@@ -1,0 +1,208 @@
+---
+import InstagramIcon from "./icons/Instagram.astro";
+import WhatsAppIcon from "./icons/WhatsApp.astro";
+
+const NEGOCIOS = [
+  {
+    id: "promesero-pos",
+    nombre: "Alfajores El Promesero",
+    rubro: "Fábrica de Alfajores & Pastelería",
+    color: "amber",
+    imagen: "/img/promesero-pos-mostrador.jpg",
+    descripcion: "Sistema integral de Punto de Venta (POS), producción y caja en tiempo real para fábrica y mostrador.",
+    resultado: "Arqueos de caja Z por turno sin diferencias, descuento atómico de recetas y atención ágil.",
+    instagram: "https://www.instagram.com/elpromesero/",
+    instagramUser: "@elpromesero",
+    whatsapp: null,
+    web: null,
+    proyectoId: "promesero-pos"
+  },
+  {
+    id: "jota-cia",
+    nombre: "Jota & Cía",
+    rubro: "Distribuidora Mayorista",
+    color: "purple",
+    imagen: "/img/jota.png",
+    descripcion: "Plataforma web corporativa y tienda mayorista con cobros automatizados mediante Mercado Pago y facturación.",
+    resultado: "Cobros acreditados al instante y pedidos despachados en la mitad de tiempo.",
+    instagram: "https://www.instagram.com/jotaycia/",
+    instagramUser: "@jotaycia",
+    whatsapp: null,
+    web: "https://jotaycia.com.ar/",
+    proyectoId: "jota-cia"
+  },
+  {
+    id: "mili-abogada",
+    nombre: "Estudio Jurídico Dra. Milagros Navarro",
+    rubro: "Servicios Legales & Abogacía",
+    color: "emerald",
+    imagen: "/img/miliabogada.jpg",
+    descripcion: "Landing page corporativa para posicionamiento profesional y captación directa de consultas legales vía WhatsApp.",
+    resultado: "Presencia digital seria y flujo constante de consultas por WhatsApp.",
+    instagram: "https://www.instagram.com/estudiomilagrosnavarro/",
+    instagramUser: "@estudiomilagrosnavarro",
+    whatsapp: "https://wa.me/543794921315?text=Hola%20Dra.%20Milagros,%20vi%20su%20web%20y%20quisiera%20hacer%20una%20consulta",
+    web: null,
+    proyectoId: "mili-abogada"
+  },
+  {
+    id: "wali-rock",
+    nombre: "Wali Rock",
+    rubro: "Indumentaria & Merchandising",
+    color: "zinc",
+    imagen: "/img/wali.png",
+    descripcion: "Catálogo digital de indumentaria, remeras y accesorios rockeros con enlace directo a redes y ventas.",
+    resultado: "Catálogo visual permanente para mostrar productos y cerrar ventas.",
+    instagram: "https://www.instagram.com/walirock/",
+    instagramUser: "@walirock",
+    whatsapp: null,
+    web: null,
+    proyectoId: "wali-rock"
+  },
+  {
+    id: "dsroperia",
+    nombre: "DS Ropería",
+    rubro: "Local de Moda & Ropa",
+    color: "teal",
+    imagen: "/img/dsroperia.png",
+    descripcion: "Control de inventario en tiempo real por talle y prenda, registro ágil de mostrador y reportes automáticos en PDF.",
+    resultado: "Control exacto de stock y emisión de tickets y comprobantes en PDF.",
+    instagram: "https://www.instagram.com/dsroperia/",
+    instagramUser: "@dsroperia",
+    whatsapp: null,
+    web: null,
+    proyectoId: "dsroperia"
+  },
+  {
+    id: "limpieza-willi",
+    nombre: "Energía+ Limpieza",
+    rubro: "Fábrica de Productos Químicos",
+    color: "blue",
+    imagen: "/img/limpieza.png",
+    descripcion: "Aplicación móvil para control de ventas, calculadora de costos de preparados químicos y seguimiento de cobranzas.",
+    resultado: "Cálculo exacto de costos por fórmula y control de clientes deudores.",
+    instagram: null,
+    instagramUser: null,
+    whatsapp: "https://wa.me/543794921315?text=Hola%20Energía%2B,%20quisiera%20consultar%20por%20sus%20productos%20químicos",
+    web: null,
+    proyectoId: "limpieza-willi"
+  }
+];
+---
+
+<div class="w-full">
+  <!-- GRILLA DE NEGOCIOS REALES -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    {NEGOCIOS.map((negocio) => (
+      <div class="reveal-on-scroll bg-white rounded-2xl border border-zinc-200/90 shadow-sm hover:shadow-md hover:border-emerald-300 transition-all duration-300 flex flex-col overflow-hidden group">
+        
+        <!-- HEADER / FOTO DEL NEGOCIO -->
+        <div class="relative aspect-[16/9] w-full overflow-hidden bg-zinc-100 border-b border-zinc-100">
+          <img 
+            src={negocio.imagen} 
+            alt={negocio.nombre} 
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            onerror="this.onerror=null; this.src='/img/prome1.jpg';"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
+          
+          <!-- BADGE DE RUBRO -->
+          <div class="absolute top-3 left-3">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-white/95 text-zinc-800 shadow-sm backdrop-blur-sm">
+              {negocio.rubro}
+            </span>
+          </div>
+
+          <!-- NOMBRE SOBRE IMAGEN -->
+          <div class="absolute bottom-3 left-3 right-3 text-white">
+            <h3 class="text-base font-black leading-tight drop-shadow-sm">
+              {negocio.nombre}
+            </h3>
+          </div>
+        </div>
+
+        <!-- CUERPO DE LA TARJETA -->
+        <div class="p-5 flex flex-col flex-grow bg-white">
+          <p class="text-xs text-zinc-600 leading-relaxed mb-3">
+            {negocio.descripcion}
+          </p>
+
+          <!-- RESULTADO -->
+          <div class="p-2.5 rounded-xl bg-emerald-50/80 border border-emerald-200/80 mb-4 text-[11px] leading-snug">
+            <span class="text-emerald-900 font-bold block mb-0.5 text-[10px] uppercase font-mono tracking-wider">
+              Impacto logrado:
+            </span>
+            <span class="text-emerald-800 font-medium">
+              {negocio.resultado}
+            </span>
+          </div>
+
+          <!-- BOTONES DE CONTACTO DIRECTO / REDES -->
+          <div class="mt-auto pt-3 border-t border-zinc-100 flex flex-col gap-2">
+            <span class="text-[10px] font-mono uppercase tracking-wider text-zinc-600 font-bold">
+              Canales Oficiales del Negocio:
+            </span>
+
+            <div class="flex flex-wrap items-center gap-2">
+              {negocio.instagram && (
+                <a 
+                  href={negocio.instagram} 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-pink-50 hover:bg-pink-100 border border-pink-200 text-pink-700 text-xs font-bold transition-all shadow-xs"
+                  title={`Instagram oficial de ${negocio.nombre}`}
+                >
+                  <InstagramIcon class="size-3.5 text-pink-600" />
+                  <span>{negocio.instagramUser || "Instagram"}</span>
+                </a>
+              )}
+
+              {negocio.whatsapp && (
+                <a 
+                  href={negocio.whatsapp} 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-xs font-bold transition-all shadow-xs"
+                  title={`WhatsApp oficial de ${negocio.nombre}`}
+                >
+                  <WhatsAppIcon class="size-3.5 text-[#25D366]" />
+                  <span>WhatsApp</span>
+                </a>
+              )}
+
+              {negocio.web && (
+                <a 
+                  href={negocio.web} 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-50 hover:bg-zinc-100 border border-zinc-200 text-zinc-700 text-xs font-bold transition-all shadow-xs"
+                  title={`Sitio Web de ${negocio.nombre}`}
+                >
+                  <svg class="size-3.5 text-zinc-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                  <span>Web Oficial</span>
+                </a>
+              )}
+            </div>
+
+            <!-- BOTÓN PARA VER EL DESARROLLO ASOCIADO -->
+            <button 
+              type="button"
+              class="btn-open-project mt-2 w-full py-2 px-3 rounded-lg bg-zinc-50 hover:bg-emerald-50 border border-zinc-200 hover:border-emerald-300 text-zinc-700 hover:text-emerald-800 text-[11px] font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+              data-id={negocio.proyectoId}
+            >
+              <svg class="size-3 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+              <span>Ver Ficha Técnica del Software</span>
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+    ))}
+  </div>
+</div>

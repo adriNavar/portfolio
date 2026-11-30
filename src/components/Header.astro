@@ -1,84 +1,137 @@
 <header class="fixed top-4 left-0 w-full z-[100] px-4">
     <div class="max-w-4xl mx-auto flex items-center justify-center">
         
-        <div class="hidden md:flex w-full bg-[#050505]/90 backdrop-blur-xl border border-white/20 rounded-full py-3 px-8 items-center justify-between shadow-2xl">
+        <!-- PC NAVBAR -->
+        <div class="hidden md:flex w-full bg-white/90 dark:bg-zinc-900/90 text-zinc-900 dark:text-zinc-100 backdrop-blur-xl border border-zinc-200/90 dark:border-zinc-800 rounded-full py-2.5 px-6 items-center justify-between shadow-md">
             <a href="#inicio" class="flex items-center gap-3 group shrink-0">
-                <div class="w-8 h-8 rounded-full bg-emerald-500 flex items-center justify-center font-black text-[#050505] text-xs transition-transform group-hover:scale-110 shadow-[0_0_15px_rgba(16,185,129,0.4)]">
+                <div class="w-8 h-8 rounded-full bg-emerald-600 flex items-center justify-center font-black text-white text-xs transition-transform group-hover:scale-110 shadow-sm">
                     A
                 </div>
-                <span class="font-bold text-sm text-white tracking-tight group-hover:text-emerald-400 transition-colors">Adrian.dev</span>
+                <span class="font-black text-sm text-zinc-950 dark:text-white tracking-tight group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">Adrian.dev</span>
             </a>
 
-            <nav class="flex items-center gap-x-8 text-[11px] uppercase tracking-[0.25em] font-mono">
-                <a href="#inicio" class="nav-link text-white hover:text-emerald-400 transition-all py-1">Inicio</a>
-                <a href="#consola" data-tab="exp" class="nav-link text-white hover:text-emerald-400 transition-all py-1">Experiencia</a>
-                <a href="#consola" data-tab="proy" class="nav-link text-white hover:text-emerald-400 transition-all py-1">Proyectos</a>
-                <a href="#consola" data-tab="about" class="nav-link text-white hover:text-emerald-400 transition-all py-1">Sobre mí</a>
-                <a href="#consola" data-tab="contact" class="nav-link text-white hover:text-emerald-400 transition-all py-1">Contacto</a>
+            <nav class="flex items-center gap-x-5 text-xs uppercase tracking-wider font-mono">
+                <a href="#inicio" class="nav-link text-zinc-700 dark:text-zinc-300 hover:text-emerald-700 dark:hover:text-white transition-all py-1 px-2 font-bold">Inicio</a>
+                <a href="#experiencia" class="nav-link text-zinc-700 dark:text-zinc-300 hover:text-emerald-700 dark:hover:text-white transition-all py-1 px-2 font-bold">Experiencia</a>
+                <a href="#proyectos" class="nav-link text-zinc-700 dark:text-zinc-300 hover:text-emerald-700 dark:hover:text-white transition-all py-1 px-2 font-bold">Proyectos</a>
+                <a href="#sobre-mi" class="nav-link text-zinc-700 dark:text-zinc-300 hover:text-emerald-700 dark:hover:text-white transition-all py-1 px-2 font-bold">Sobre mí</a>
+                <a href="#contacto" class="nav-link text-zinc-700 dark:text-zinc-300 hover:text-emerald-700 dark:hover:text-white transition-all py-1 px-2 font-bold">Contacto</a>
             </nav>
-            <div class="w-10"></div>
+
+            <!-- SELECTOR BLANCO / NEGRO (THEME TOGGLE) -->
+            <button 
+                id="theme-toggle" 
+                type="button"
+                class="size-8 rounded-full bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-700 dark:text-amber-400 border border-zinc-200 dark:border-zinc-700 flex items-center justify-center transition-all cursor-pointer hover:scale-110 shadow-xs"
+                title="Alternar modo Claro / Oscuro"
+                aria-label="Alternar modo Claro / Oscuro"
+            >
+                <!-- SOL (se muestra cuando está en modo oscuro para volver al claro) -->
+                <svg id="theme-sun" class="size-4 text-amber-400 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                </svg>
+                <!-- LUNA (se muestra cuando está en modo claro para pasar al oscuro) -->
+                <svg id="theme-moon" class="size-4 text-zinc-700" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+                </svg>
+            </button>
         </div>
 
-        <nav class="md:hidden w-full bg-[#050505]/95 backdrop-blur-2xl border border-emerald-500/30 rounded-2xl p-1.5 flex justify-around items-center shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
-            <a href="#inicio" class="nav-link flex flex-col items-center gap-1 p-2 transition-all">
-                <div class="size-1 rounded-full bg-emerald-400 opacity-0 dot-active transition-all"></div>
-                <span class="text-[9px] font-black uppercase tracking-tighter text-white/100">Inicio</span>
+        <!-- MOBILE NAVBAR -->
+        <nav class="md:hidden w-full bg-white/95 dark:bg-zinc-900/95 text-zinc-900 dark:text-zinc-100 backdrop-blur-2xl border border-zinc-200/90 dark:border-zinc-800 rounded-2xl p-2 flex justify-around items-center shadow-lg">
+            <a href="#inicio" class="nav-link flex flex-col items-center gap-1 p-1.5 transition-all">
+                <div class="size-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400 opacity-0 dot-active transition-all"></div>
+                <span class="text-[10px] font-black uppercase tracking-wider text-zinc-800 dark:text-zinc-200">Inicio</span>
             </a>
-            <a href="#consola" data-tab="exp" class="nav-link flex flex-col items-center gap-1 p-2 transition-all">
-                <div class="size-1 rounded-full bg-emerald-400 opacity-0 dot-active transition-all"></div>
-                <span class="text-[9px] font-black uppercase tracking-tighter text-white/100">Experiencia</span>
+            <a href="#experiencia" class="nav-link flex flex-col items-center gap-1 p-1.5 transition-all">
+                <div class="size-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400 opacity-0 dot-active transition-all"></div>
+                <span class="text-[10px] font-black uppercase tracking-wider text-zinc-800 dark:text-zinc-200">Exp</span>
             </a>
-            <a href="#consola" data-tab="proy" class="nav-link flex flex-col items-center gap-1 p-2 transition-all">
-                <div class="size-1 rounded-full bg-emerald-400 opacity-0 dot-active transition-all"></div>
-                <span class="text-[9px] font-black uppercase tracking-tighter text-white/100">Proyectos</span>
+            <a href="#proyectos" class="nav-link flex flex-col items-center gap-1 p-1.5 transition-all">
+                <div class="size-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400 opacity-0 dot-active transition-all"></div>
+                <span class="text-[10px] font-black uppercase tracking-wider text-zinc-800 dark:text-zinc-200">Proyectos</span>
             </a>
-            <a href="#consola" data-tab="about" class="nav-link flex flex-col items-center gap-1 p-2 transition-all">
-                <div class="size-1 rounded-full bg-emerald-400 opacity-0 dot-active transition-all"></div>
-                <span class="text-[9px] font-black uppercase tracking-tighter text-white/100">Perfil</span>
+            <a href="#sobre-mi" class="nav-link flex flex-col items-center gap-1 p-1.5 transition-all">
+                <div class="size-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400 opacity-0 dot-active transition-all"></div>
+                <span class="text-[10px] font-black uppercase tracking-wider text-zinc-800 dark:text-zinc-200">Perfil</span>
             </a>
-            <a href="#consola" data-tab="contact" class="nav-link flex flex-col items-center gap-1 p-2 transition-all">
-                <div class="size-1 rounded-full bg-emerald-400 opacity-0 dot-active transition-all"></div>
-                <span class="text-[9px] font-black uppercase tracking-tighter text-white/100">Contacto</span>
+            <a href="#contacto" class="nav-link flex flex-col items-center gap-1 p-1.5 transition-all">
+                <div class="size-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400 opacity-0 dot-active transition-all"></div>
+                <span class="text-[10px] font-black uppercase tracking-wider text-zinc-800 dark:text-zinc-200">Contacto</span>
             </a>
+
+            <!-- MOBILE THEME TOGGLE -->
+            <button 
+                id="theme-toggle-mobile" 
+                type="button" 
+                class="size-7 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-amber-400 border border-zinc-200 dark:border-zinc-700 flex items-center justify-center transition-all cursor-pointer ml-1"
+                title="Tema"
+                aria-label="Cambiar tema"
+            >
+                <span class="text-xs">🌓</span>
+            </button>
         </nav>
     </div>
 </header>
 
+<script>
+    // CONTROL DEL SELECTOR BLANCO / NEGRO
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeToggleMobile = document.getElementById('theme-toggle-mobile');
+    const sunIcon = document.getElementById('theme-sun');
+    const moonIcon = document.getElementById('theme-moon');
+
+    function updateIcons(isDark: boolean) {
+        if (sunIcon && moonIcon) {
+            if (isDark) {
+                sunIcon.classList.remove('hidden');
+                moonIcon.classList.add('hidden');
+            } else {
+                sunIcon.classList.add('hidden');
+                moonIcon.classList.remove('hidden');
+            }
+        }
+    }
+
+    // Inicializar estado del icono
+    const currentTheme = localStorage.getItem('theme') || 'light';
+    updateIcons(currentTheme === 'dark');
+
+    function toggleTheme() {
+        const isDark = document.documentElement.classList.toggle('dark');
+        const nextTheme = isDark ? 'dark' : 'light';
+        localStorage.setItem('theme', nextTheme);
+        updateIcons(isDark);
+    }
+
+    themeToggle?.addEventListener('click', toggleTheme);
+    themeToggleMobile?.addEventListener('click', toggleTheme);
+</script>
+
 <style>
-    /* Estilos comunes para links activos */
     .nav-link.active {
         color: #34d399 !important;
         font-weight: 900;
-        text-shadow: 0 0 10px rgba(52, 211, 153, 0.5);
     }
 
-    /* Punto indicador en PC */
     .hidden.md\:flex .nav-link.active {
         position: relative;
     }
     .hidden.md\:flex .nav-link.active::after {
         content: '';
         position: absolute;
-        bottom: -4px;
+        bottom: -3px;
         left: 50%;
         transform: translateX(-50%);
-        width: 4px;
-        height: 4px;
+        width: 16px;
+        height: 2px;
         background-color: #34d399;
-        border-radius: 50%;
-        box-shadow: 0 0 8px #34d399;
+        border-radius: 9999px;
     }
 
-    /* Punto indicador en Mobile */
     .nav-link.active .dot-active {
         opacity: 1;
-        box-shadow: 0 0 10px #34d399;
-        transform: scale(1.2);
-    }
-
-    /* Blanco fuerte para PC */
-    .hidden.md\:flex .nav-link {
-        font-weight: 700;
-        color: white;
+        background-color: #34d399;
+        transform: scale(1.3);
     }
 </style>
